@@ -26,32 +26,43 @@ namespace VietnameseFontFix
         [HarmonyPostfix]
         private static void Postfix(TextManager __instance)
         {
-            if (Manager.prefs == null || Manager.prefs.language != "c0")
+            InstallForCurrentLanguage(__instance);
+        }
+
+        /// <summary>Adds the glyphs when the game is in Vietnamese. Safe to call again.</summary>
+        internal static void InstallForCurrentLanguage(TextManager __instance)
+        {
+            if (__instance == null || Manager.prefs == null || Manager.prefs.language != "c0")
                 return;
 
-            try
+            PugFont[] fonts =
             {
-                PugFont[] fonts =
+                __instance.thinTiny, __instance.thinSmall, __instance.boldSmall,
+                __instance.thinMedium, __instance.boldMedium, __instance.boldLarge,
+                __instance.boldHuge, __instance.specialBoldLarge, __instance.japaneseFont,
+                __instance.chineseFont, __instance.koreanFont, __instance.buttonFont
+            };
+
+            int added = 0;
+            foreach (PugFont font in fonts)
+            {
+                // One font the game changed must not cost the other fonts their glyphs.
+                try
                 {
-                    __instance.thinTiny, __instance.thinSmall, __instance.boldSmall,
-                    __instance.thinMedium, __instance.boldMedium, __instance.boldLarge,
-                    __instance.boldHuge, __instance.specialBoldLarge, __instance.japaneseFont,
-                    __instance.chineseFont, __instance.koreanFont, __instance.buttonFont
-                };
-
-                int added = 0;
-                foreach (PugFont font in fonts)
                     added += AddGlyphs(font);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError("[VietnameseFontFix] Install failed: " + exception.Message);
+                }
+            }
+            if (added == 0)
+                return;
 
-                Debug.Log("[VietnameseFontFix] Installed " + added +
-                    " native-matched Vietnamese glyphs into Core Keeper PugFonts.");
-                if (verifiedDotBelow)
-                    Debug.Log("[VietnameseFontFix] Verified native-matched glyph ị with a visible dot below.");
-            }
-            catch (Exception exception)
-            {
-                Debug.LogError("[VietnameseFontFix] Install failed: " + exception.Message);
-            }
+            Debug.Log("[VietnameseFontFix] Installed " + added +
+                " native-matched Vietnamese glyphs into Core Keeper PugFonts.");
+            if (verifiedDotBelow)
+                Debug.Log("[VietnameseFontFix] Verified native-matched glyph ị with a visible dot below.");
         }
 
         internal static int AddGlyphs(PugFont font)
@@ -144,7 +155,6 @@ namespace VietnameseFontFix
                 };
                 int newIndex = glyphs.Count;
                 glyphs.Add(glyph);
-                font.codePoints[character] = newIndex;
                 indices[character] = newIndex;
                 added++;
             }
@@ -152,7 +162,10 @@ namespace VietnameseFontFix
             atlas.SetPixels32(pixels);
             atlas.Apply(false, false);
             UnityEngine.Object.Destroy(source);
+            // Only now does the font change, so a failure above leaves it as the game made it.
             font.glyphData = glyphs.ToArray();
+            foreach (KeyValuePair<char, int> pair in indices)
+                font.codePoints[pair.Key] = pair.Value;
             AddedIndices[fontId] = indices;
             Atlases.Add(atlas);
             return added;
@@ -222,36 +235,35 @@ namespace VietnameseFontFix
 
             if (character == 't')
             {
-                int widestRow = bounds[1];
-                int widestCount = -1;
-                for (int y = bounds[1]; y <= bounds[3]; y++)
+                // The crossbar is every widest row of the upper half; it can be several
+                // rows thick, and the foot can be just as wide.
+                int middle = (bounds[1] + bounds[3]) / 2;
+                int[] counts = new int[height];
+                int widestCount = 0;
+                for (int y = middle + 1; y <= bounds[3]; y++)
                 {
-                    int count = 0;
                     for (int x = bounds[0]; x <= bounds[2]; x++)
                         if (pixels[(cellY + y) * textureWidth + cellX + x].a > 0)
-                            count++;
-                    if (count > widestCount)
-                    {
-                        widestCount = count;
-                        widestRow = y;
-                    }
+                            counts[y]++;
+                    widestCount = Math.Max(widestCount, counts[y]);
                 }
-                for (int x = bounds[0]; x <= bounds[2]; x++)
-                    if (x - scale >= 0)
-                        pixels[(cellY + widestRow) * textureWidth + cellX + x - scale] =
-                            pixels[(cellY + widestRow) * textureWidth + cellX + x];
-                for (int x = Math.Max(bounds[0], bounds[2] - scale + 1); x <= bounds[2]; x++)
-                    pixels[(cellY + widestRow) * textureWidth + cellX + x] =
-                        new Color32(0, 0, 0, 0);
+                for (int row = middle + 1; row <= bounds[3]; row++)
+                {
+                    if (counts[row] != widestCount)
+                        continue;
+                    int offset = (cellY + row) * textureWidth + cellX;
+                    for (int x = bounds[0]; x <= bounds[2]; x++)
+                        if (x - scale >= 0)
+                            pixels[offset + x - scale] = pixels[offset + x];
+                    for (int x = Math.Max(bounds[0], bounds[2] - scale + 1); x <= bounds[2]; x++)
+                        pixels[offset + x] = new Color32(0, 0, 0, 0);
+                }
                 return;
             }
 
             if (character == 'đ')
             {
-                int y = Math.Max(bounds[1], bounds[3] - scale);
-                int x = Math.Max(0, bounds[2] - scale);
-                int length = Math.Min(width - x, 3 * scale);
-                Line(pixels, textureWidth, cellX, cellY, x, y, length, scale, marks.Ink);
+                DrawSmallDStroke(pixels, textureWidth, cellX, cellY, width, bounds, scale, marks.Ink);
                 return;
             }
             if (character == 'Đ')
@@ -290,7 +302,7 @@ namespace VietnameseFontFix
                     pixels, textureWidth, cellX, cellY);
 
             if (tone == '\u0323')
-{
+            {
                 Mark dot = marks.Get(tone);
                 StampAt(dot, CenteredX(dot, bounds, 0), bounds[1] - scale - dot.Height,
                     pixels, textureWidth, cellX, cellY);
@@ -358,6 +370,62 @@ namespace VietnameseFontFix
                         pixels[(cellY + y) * textureWidth + cellX + x] = new Color32(0, 0, 0, 0);
                 return;
             }
+        }
+
+        /// <summary>
+        /// Crosses the stem of 'đ' the way the game's own 'ħ' does: one unit of stem above
+        /// the bar and one empty unit between the bar and the bowl. An ascender too short for
+        /// that gets the missing room from a lower bowl and a longer stem.
+        /// </summary>
+        private static void DrawSmallDStroke(Color32[] pixels, int textureWidth, int cellX,
+            int cellY, int width, int[] bounds, int scale, Color32 ink)
+        {
+            Func<int, int, int> at = (x, y) => (cellY + y) * textureWidth + cellX + x;
+
+            // The bowl starts at the highest row with ink left of the letter's center.
+            int bowlTop = bounds[3];
+            while (bowlTop > bounds[1])
+            {
+                bool bowl = false;
+                for (int x = bounds[0]; 2 * x < bounds[0] + bounds[2] && !bowl; x++)
+                    bowl = pixels[at(x, bowlTop)].a > 0;
+                if (bowl)
+                    break;
+                bowlTop--;
+            }
+            if (bowlTop == bounds[3])
+                return;
+
+            // The row just above the bowl is plain stem, without any serif of the top.
+            int stemLeft = bounds[2], stemRight = bounds[0];
+            for (int x = bounds[0]; x <= bounds[2]; x++)
+                if (pixels[at(x, bowlTop + 1)].a > 0)
+                {
+                    stemLeft = Math.Min(stemLeft, x);
+                    stemRight = Math.Max(stemRight, x);
+                }
+
+            // Lower the bowl by one unit at most, and only a bowl that stays open; lengthen
+            // the stem upwards for the rest.
+            int missing = Math.Max(0, 3 * scale - (bounds[3] - bowlTop));
+            int lowered = bowlTop - bounds[1] + 1 >= 5 * scale ? Math.Min(missing, scale) : 0;
+            int raised = missing - lowered;
+            for (int y = bounds[3] + 1; y <= bounds[3] + raised; y++)
+                for (int x = stemLeft; x <= stemRight; x++)
+                    pixels[at(x, y)] = pixels[at(x, bowlTop + 1)];
+            if (lowered > 0)
+            {
+                for (int y = (bounds[1] + bowlTop) / 2; y <= bowlTop; y++)
+                    for (int x = bounds[0]; x < stemLeft; x++)
+                        pixels[at(x, y)] = y + lowered <= bowlTop
+                            ? pixels[at(x, y + lowered)] : new Color32(0, 0, 0, 0);
+                bowlTop -= lowered;
+            }
+
+            int left = Math.Max(0, stemLeft - scale);
+            int right = Math.Min(width - 1, stemRight + scale);
+            Line(pixels, textureWidth, cellX, cellY, left, bowlTop + 1 + scale,
+                right - left + 1, scale, ink);
         }
 
         private static void DrawHorn(Color32[] pixels, int textureWidth, int cellX,
@@ -435,7 +503,7 @@ namespace VietnameseFontFix
             {
                 GlyphMarks result = new GlyphMarks();
                 result.Unit = PixelSize(font, pixels, textureWidth);
-                result.Gap = result.Unit;
+                result.Gap = NativeGap(font, pixels, textureWidth, result.Unit);
                 result.Ink = InkColor(font, pixels, textureWidth);
 
                 int unit = result.Unit;
@@ -454,10 +522,10 @@ namespace VietnameseFontFix
                 result.marks['\u0306'] = breve ?? (circumflex != null
                     ? FlipVertically(circumflex)
                     : Bitmap(unit, ink, "#.#", ".#."));
-                Mark period = Crop(font, '.', pixels, textureWidth, 0);
-                int dotSize = period == null ? unit
-                    : Math.Max(unit, Math.Min(2 * unit, Math.Min(period.Width, period.Height)));
-                result.marks['\u0323'] = Bitmap(dotSize, ink, "#");
+                // The dot below matches the font's own dot of 'i', never taller than one unit.
+                Mark dot = DotOfI(font, pixels, textureWidth);
+                result.marks['\u0323'] = Bitmap(1, ink,
+                    Rows(dot == null ? unit : dot.Width, unit));
 
                 int tallest = 0;
                 foreach (Mark mark in result.marks.Values)
@@ -521,6 +589,50 @@ namespace VietnameseFontFix
                     if (mark != null && mark.Height <= 4 * unit &&
                         mark.Height < letter.Height && mark.Width <= letter.Width + 2 * unit)
                         return mark;
+                }
+                return null;
+            }
+
+            /// <summary>Empty rows between letter and accent in the font's own 'â', 'ê' or
+            /// 'ô'; one unit when it has none.</summary>
+            private static int NativeGap(PugFont font, Color32[] pixels, int textureWidth, int unit)
+            {
+                const string pairs = "âaêeôo";
+                for (int i = 0; i + 1 < pairs.Length; i += 2)
+                {
+                    Mark letter = Crop(font, pairs[i + 1], pixels, textureWidth, 0);
+                    Mark accented = Crop(font, pairs[i], pixels, textureWidth, 0);
+                    if (letter == null || accented == null)
+                        continue;
+                    Mark mark = Crop(font, pairs[i], pixels, textureWidth, letter.Height);
+                    if (mark != null)
+                        return Math.Max(1, Math.Min(unit,
+                            accented.Height - letter.Height - mark.Height));
+                }
+                return unit;
+            }
+
+            private static string[] Rows(int width, int height)
+            {
+                string[] rows = new string[height];
+                for (int i = 0; i < height; i++)
+                    rows[i] = new string('#', width);
+                return rows;
+            }
+
+            /// <summary>The ink of 'i' above its first empty row from the top.</summary>
+            private static Mark DotOfI(PugFont font, Color32[] pixels, int textureWidth)
+            {
+                Mark letter = Crop(font, 'i', pixels, textureWidth, 0);
+                if (letter == null)
+                    return null;
+                for (int row = letter.Height - 2; row > 0; row--)
+                {
+                    bool empty = true;
+                    for (int x = 0; x < letter.Width && empty; x++)
+                        empty = letter.Pixels[row * letter.Width + x].a == 0;
+                    if (empty)
+                        return Crop(font, 'i', pixels, textureWidth, row + 1);
                 }
                 return null;
             }
@@ -593,6 +705,22 @@ namespace VietnameseFontFix
                         (mark.Height - 1 - y) * mark.Width, mark.Width);
                 return mark;
             }
+        }
+    }
+
+    /// <summary>
+    /// Init2 runs once, with the language saved by the previous session. On the first start
+    /// after installing the mod that is not Vietnamese yet, because the game drops 'c0' while
+    /// the mod is missing. This catches the moment the player picks Vietnamese, right before
+    /// the game redraws its texts, so no second restart is needed.
+    /// </summary>
+    [HarmonyPatch(typeof(PrefsManager), "ReloadLanguage")]
+    internal static class VietnameseLanguageChangePatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix()
+        {
+            VietnameseFontPatch.InstallForCurrentLanguage(Manager.text);
         }
     }
 }
