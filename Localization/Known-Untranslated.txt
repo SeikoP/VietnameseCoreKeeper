@@ -70,3 +70,20 @@ external-mod	PlacementPlus_PlacementPlus_General/MaxBrushSize
 external-mod	PlacementPlus_PlacementPlus_General/ShortMessages
 external-mod	PlacementPlus_PlacementPlus_General/SledgehammerPreview
 external-mod	PlacementPlus_PlacementPlus_General/SledgehammerPreviewOpacity
+
+# Also from PlacementPlus: no English in the game's table for 1.3.1 either.
+external-mod	PlacementPlus_ChangeOrientationPC
+external-mod	PlacementPlus_ChangeToolModePC
+external-mod	PlacementPlus_DecreaseSizePC
+external-mod	PlacementPlus_IncreaseSizePC
+external-mod	PlacementPlus_PlacementPlus_General/AllowWallVariantsDesc
+external-mod	PlacementPlus_PlacementPlus_General/IgnoreBuiltinExcludeDesc
+external-mod	PlacementPlus_PlacementPlus_General/MaxBrushSizeDesc
+external-mod	PlacementPlus_PlacementPlus_General/ShortMessagesDesc
+external-mod	PlacementPlus_PlacementPlus_General/SledgehammerPreviewDesc
+external-mod	PlacementPlus_PlacementPlus_General/SledgehammerPreviewOpacityDesc
+external-mod	PlacementPlus_ReplaceButtonPC
+external-mod	PlacementPlus_ReverseDirectionPC
+
+# Not in the official 1.3.1 table; a leftover in the live, game-generated file.
+source-blank	Changelog Entries/ck130x

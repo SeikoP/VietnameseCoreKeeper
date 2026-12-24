@@ -234,6 +234,7 @@ Changelog Categories/graphics	Text	 [new]	Đồ họa
 Changelog Categories/miscellaneous	Text	 [new]	Linh tính
 Changelog Categories/modding	Text	 [new]	Mod
 Changelog Categories/performance	Text	 [new]	Hiệu năng
+Changelog Entries/1310TextTranslationsImprovementDesc	Text	 [new]	Cải thiện một số văn bản và bản dịch.
 Changelog Entries/AFTilesDesc	Text	 [new]	Thêm các ô tile Abiotic Factor vào khối đất được hỗ trợ.
 Changelog Entries/FenceMapColorsDesc	Text	 [new]	Thêm màu sắc cho các hàng rào trên bản đồ con.
 Changelog Entries/GemstoneArmorDroppingChangeDesc	Text	 [new]	Giáp đá quý: Nay cũng rơi ra từ Mặt Trời Pha Lê và Mặt Trời Pha Lê Lớn.
@@ -241,10 +242,12 @@ Changelog Entries/MoldwebArmorDroppingChangeDesc	Text	 [new]	Giáp nấm mốc: 
 Changelog Entries/PS5VibrationNoStoppingDesc	Text	 [new]	Sửa lỗi rung tay cầm PS5 không đúng khi nhân vật đứng yên.
 Changelog Entries/PuzzleCheeseProofingDesc	Text	 [new]	Đã cập nhật các màn giải đố để tránh việc lách qua chúng bằng Bản Mạch Áp Lực.
 Changelog Entries/activateAllContentArgumentDesc	Text	 [new]	Thêm đối số cho phép kích hoạt tất cả nội dung khi khởi động server.
+Changelog Entries/addComponentsToEntitiesPreConversionDesc	Text	 [new]	Thêm sự kiện ECSManager.BeforeInitialEntityConversion, có thể dùng trong IMod.EarlyInit hoặc IMod.Init để thêm component vào entity trước khi chuyển đổi.
 Changelog Entries/addCopyWorldSeedButtonDesc	Text	 [new]	Thêm nút sao chép Seed thế giới vào bộ nhớ đệm.
 Changelog Entries/addCycleLoadoutKeybindDesc	Text	 [new]	Thêm phím tắt để chuyển qua lại các bộ trang bị.
 Changelog Entries/addMissingDirtBiomeTracksDesc	Text	 [new]	Thêm các âm thanh bước chân còn thiếu cho khu vực đất.
 Changelog Entries/addPotionAndCritterPouchDesc	Text	 [new]	Thêm túi đựng thuốc và túi đựng sinh vật nhỏ.
+Changelog Entries/addSceneImprinterDesc	Text	 [new]	Thêm Máy In Cảnh, một công cụ modding cho phép chọn một khu vực rồi lưu các ô tile và vật thể đã đặt vào một tệp. Tệp này sau đó có thể được nhập vào trình chỉnh sửa cảnh tùy chỉnh của ModSDK như một cảnh tùy chỉnh. Công cụ này chỉ lấy được bằng lệnh tạo vật phẩm và không nằm trong bảng rơi đồ nào.
 Changelog Entries/addTrainingDummyDesc	Text	 [new]	Thêm một Bù Nhân Tập Luyện có thể chế tạo được.
 Changelog Entries/added10NewArmorPieces1300Desc	Text	 [new]	Thêm 10 món giáp mới.
 Changelog Entries/added15NewNecklaces1300Desc	Text	 [new]	Thêm 15 dây chuyền mới.
@@ -305,26 +308,37 @@ Changelog Entries/biomeSampleRaceConditionDesc	Text	 [new]	Sửa lỗi tranh ch�
 Changelog Entries/biomeSpecificTerrariumsPaintableDesc	Text	 [new]	Các bể nuôi sinh vật theo khu vực giờ có thể được sơn màu.
 Changelog Entries/blackStoneLanternGlowDesc	Text	 [new]	Đèn đá đen giờ phát sáng cả ở bên ngoài ranh giới.
 Changelog Entries/blockedSortButtonPixelsDesc	Text	 [new]	Sửa lỗi nút sắp xếp bị che mất một phần.
+Changelog Entries/blueHoleInfoDesc	Text	 [new]	Cảnh Hố Xanh có thể được thêm vào các thế giới được tạo trước bản cập nhật 1.3.1 thông qua một Gói Nội Dung mới, có thể tìm thấy trong màn hình cài đặt thế giới.
 Changelog Entries/bossCrystalsCanBeDeletedDesc	Text	 [new]	Tinh thể boss giờ có thể bị xóa trong chế độ sáng tạo.
 Changelog Entries/bossLootDropMissingOnLeaveDesc	Text	 [new]	Sửa lỗi vật phẩm rơi từ boss bị mất khi rời khỏi trận.
 Changelog Entries/bossSummonCooldownDesc	Text	 [new]	Giảm mạnh thời gian chờ hồi triệu hồi lại cho mọi boss Titan.
 Changelog Entries/bridgesHiddenUnderWallsDesc	Text	 [new]	Sửa lỗi các cây cầu bí ẩn dưới tường.
+Changelog Entries/brokenItemsConsumedWhenCraftingDesc	Text	 [new]	Chế tạo không còn tiêu hao cả bản hỏng lẫn bản còn nguyên của một vật phẩm khi công thức chỉ cần một vật phẩm không xếp chồng. Độ mòn hiện tại của vật phẩm không ảnh hưởng khi dùng để chế tạo.
+Changelog Entries/brotliVulnerabilityDesc	Text	 [new]	Đã tắt tính năng chia sẻ tệp lưu cho mod.
+Changelog Entries/bruteVulnerabilityKnockbackDesc	Text	 [new]	Sửa lỗi Shrooman Brute lấy lại giáp quá sớm khi bị đẩy lùi bởi thú cưng slime hoặc các đòn tấn công khác.
 Changelog Entries/burnConditionChangeDesc	Text	 [new]	Cân bằng lại hiệu ứng Lửa cháy.
+Changelog Entries/buttonHintFlickerDesc	Text	 [new]	Sửa lỗi biểu tượng giao diện nhấp nháy khi mở bản đồ hoặc túi đồ.
+Changelog Entries/cSharpSegfaultLinuxDesc	Text	 [new]	Sửa lỗi ngoại lệ C# có thể làm game bị văng với lỗi segfault thay vì được xử lý một cách êm thấm.
+Changelog Entries/cachedParticleSystemTransformDesc	Text	 [new]	Các handle transform của hệ thống hạt nay được lưu đệm.
 Changelog Entries/canSleepInBedAgainDesc	Text	 [new]	Người chơi giờ có thể ngủ trên giường một lần nữa.
 Changelog Entries/cancelJoinGameCausesNullrefDesc	Text	 [new]	Sửa lỗi null khi hủy tham gia trận chơi.
 Changelog Entries/casualKeepsInventoryDesc	Text	 [new]	Chế độ Nhẹ nhàng giữ toàn bộ túi đồ khi chết.
 Changelog Entries/casualLargerParryWindowDesc	Text	 [new]	Chế độ Nhẻ nhang có cửa sổ phần đơn rộng hơn.
 Changelog Entries/casualReducedHungerDrainDesc	Text	 [new]	Chế độ Nhẹ nhàng giảm tốc độ cơn đói.
 Changelog Entries/casualShorterPotionCooldownsDesc	Text	 [new]	Chế độ Nhẻ nhang rút ngắn thời gian hồi chiều thuốc.
+Changelog Entries/cattleMatureCropsOnlyDesc	Text	 [new]	Vật nuôi giờ chờ cây trồng phát triển hoàn toàn rồi mới ăn.
+Changelog Entries/caughtCritterExistingStacksDesc	Text	 [new]	Sinh vật nhỏ bắt bằng Vợt Bắt Côn Trùng giờ sẽ nhập vào các chồng đã có trước khi lấp đầy các ô trống trên thanh phím tắt.
 Changelog Entries/cavelingGardenerAttacksDesc	Text	 [new]	Caveling làm vườn giờ có thể tấn công người chơi.
 Changelog Entries/cavelingGardenerChaseDistanceDesc	Text	 [new]	Điều chỉnh khoảng cách trụ dưới của Caveling làm vườn.
 Changelog Entries/ccBackgroundRuneDesc	Text	 [new]	Thêm hoa văn kiểu rune phía sau màn hình.
 Changelog Entries/changeDefaultHonkKeybindingControllerDesc	Text	 [new]	Phím tắt bấm còi xe mặc định đã thay đổi cho tay cầm.
 Changelog Entries/changeWorldInfoDesc	Text	 [new]	Cho phép thay đổi thông tin thế giới.
+Changelog Entries/characterTypeSelectionUIColorDesc	Text	 [new]	Văn bản nay được tô sáng chính xác khi vào menu chọn loài nhân vật.
 Changelog Entries/chestAndActionBarClickingBetweenSlotsFixDesc	Text	 [new]	Đã sửa lỗi khi nhấp vào khoảng giữa các ô trong rương hoặc thanh hành động khi đang cầm vật phẩm sẽ làm rơi vật phẩm xuống thế giới.
 Changelog Entries/chestGlowDesc	Text	 [new]	Rương giờ phát sáng trong bóng tối để dễ nhận biết.
 Changelog Entries/chineseFoldingScreensRotateAgainDesc	Text	 [new]	Bình phong Trung Hoa giờ có thể xoay đúng cách trở lại.
 Changelog Entries/cicadaBossMaterializerDesc	Text	 [new]	Thêm thiết bị tạo ra boss Ve sầu khổng lồ.
+Changelog Entries/cicadaOreWallCleanupDesc	Text	 [new]	Floracadas không còn để lại quặng lơ lửng không thể phá hủy khi trồi lên cạnh tường quặng.
 Changelog Entries/ck11210	Text	 [new]	Bản cấp 1.12.10
 Changelog Entries/ck1124	Text	 [new]	Bản cấp 1.12.4
 Changelog Entries/ck1125	Text	 [new]	Bản cấp 1.12.5
@@ -348,30 +362,62 @@ Changelog Entries/ck1215	Text	 [new]	1.2.1.5 - Bản vá nóng
 Changelog Entries/ck121x	Text	 [new]	Bản cấp 1.20.x
 Changelog Entries/ck1300	Text	 [new]	1.3 Bản cập nhật lớn - Kỵ Sĩ của Lòng Đất
 Changelog Entries/ck1301	Text	 [new]	1.3.0.1 - Bản vá ổn định
+Changelog Entries/ck1302	Text	 [new]	CK 1.3.0.2 - Bản vá
+Changelog Entries/ck1303	Text	 [new]	1.3.0.3 - Bản vá ổn định
+Changelog Entries/ck1304	Text	 [new]	1.3.0.4 - Bản vá
+Changelog Entries/ck1305	Text	 [new]	1.3.0.5 - Bản vá ổn định
+Changelog Entries/ck1306	Text	 [new]	CK 1.3.0.6 - Bản vá
+Changelog Entries/ck1307	Text	 [new]	CK 1.3.0.7 - Bản vá bảo mật
+Changelog Entries/ck1307Desc	Text	 [new]	Đã phát hiện một lỗ hổng bảo mật trong thư viện Brotli mà chúng tôi dùng để nén tệp lưu. Không có dấu hiệu nào cho thấy lỗ hổng này đã bị nhắm vào người chơi Core Keeper, nhưng để phòng ngừa, chúng tôi đã tạm thời tắt khả năng chia sẻ tệp lưu qua mod. Chúng tôi hy vọng sẽ bật lại tính năng này khi engine Unity được vá lỗ hổng.
+Changelog Entries/ck1310	Text	 [new]	1.3.1.0 - Bản cập nhật nhỏ
+Changelog Entries/ck1311	Text	 [new]	CK 1.3.1.1 - Bản vá
+Changelog Entries/ck1312	Text	 [new]	1.3.1.2 - Bản vá ổn định
+Changelog Entries/ck131x	Text	 [new]	1.3.1.x - Bản vá ổn định
 Changelog Entries/clarifiedBuffVsAttackPetDesc	Text	 [new]	Làm rõ hơn sự khác biệt giữa thú nuôi hồi phục và thú nuôi tấn công thông qua mô tả của chúng.
+Changelog Entries/classicWorldContentMenuDesc	Text	 [new]	Sửa lỗi các thế giới được tạo trước 1.0 không hiển thị là thế giới "Cổ điển" trong menu chọn thế giới.
 Changelog Entries/clientAnimationTriggersPerfDesc	Text	 [new]	Cải thiện hiệu năng khi nhiều hiệu ứng chuyển động được kích hoạt cùng lúc.
 Changelog Entries/closeMapGamepadOffhandDesc	Text	 [new]	Sửa lỗi đóng bản đồ khi dùng gamepad có vật phẩm đang cầm ở tay phụ.
 Changelog Entries/combatSkillChangeByAttackSpeedDesc	Text	 [new]	Kỹ năng cận chiến, tầm xa và phép thuật nay được tăng theo tốc độ tấn công.
 Changelog Entries/combatSkillsBalancedDesc	Text	 [new]	Giảm tổng kinh nghiệm cần thiết để đạt tối đa cây kỹ năng cận chiến, tầm xa và phép thuật. Điều chỉnh đường cong kinh nghiệm để nhận điểm kỹ năng nhanh hơn ở các cấp đầu.
 Changelog Entries/consoleSahabarConsoleCrashDesc	Text	 [new]	Sửa lỗi crash trên máy console khi đấu với Sahabar.
+Changelog Entries/continuousAttackDelayDesc	Text	 [new]	Sửa lỗi một số bẫy và các nguồn sát thương liên tục khác có độ trễ ngắn trước khi gây sát thương nhịp đầu tiên.
+Changelog Entries/continuouslyAttackingDrillsDesc	Text	 [new]	Sửa lỗi máy khoan gây sát thương ở nhịp game đầu tiên sau khi nhận điện. Lỗi này làm hỏng một số mạch điện dựa vào máy khoan để phân loại vật phẩm.
+Changelog Entries/controllerCursorPreviewDesc	Text	 [new]	Cài đặt con trỏ nay có bản xem trước con trỏ khi dùng tay cầm.
+Changelog Entries/controllerMapMarkerShakeDesc	Text	 [new]	Điểm đánh dấu trên bản đồ không còn làm con trỏ tay cầm rung khi di chuột qua.
 Changelog Entries/converterReflectionLoadTimeDesc	Text	 [new]	Giảm thời gian nạp khí sử dụng bộ biến đổi vật phẩm.
+Changelog Entries/coreAnimatorFixDesc	Text	 [new]	Sửa lỗi Lõi có thể bị đơ nếu để trong tầm nhìn quá lâu.
 Changelog Entries/coreBossDeathEffectsOffsetDesc	Text	 [new]	Sửa lỗi hiệu ứng khi boss Lợi chết bị đặt sai vị trí.
 Changelog Entries/corruptedKoreanFontDesc	Text	 [new]	Sửa lỗi font chữ tiếng Hán bị hiển thị sai.
+Changelog Entries/cowAndDodoEatingSoundsDesc	Text	 [new]	Moolins và Dodos nay phát đúng hiệu ứng âm thanh khi ăn.
 Changelog Entries/craftingAuthoringRefactorDesc	Text	 [new]	Tái cấu trúc lại hệ thống dữ liệu chế tạo.
 Changelog Entries/craftingParchmentMouseExploitDesc	Text	 [new]	Sửa lỗi khai thác bằng chuột khi chế tạo với cuộn đá.
 Changelog Entries/creativeBiomeTitlesDesc	Text	 [new]	Thêm tiêu đề các khu vực trong chế độ sáng tạo.
+Changelog Entries/creativeCharactersAlwaysStandardDesc	Text	 [new]	Tạo nhân vật cho thế giới Sáng tạo không còn yêu cầu chọn giữa tiêu chuẩn, Hardcore và Thư giãn. Nhân vật Sáng tạo luôn là tiêu chuẩn. Các nhân vật thế giới Sáng tạo không tiêu chuẩn đã tạo trước đó sẽ được chuyển thành tiêu chuẩn.
+Changelog Entries/creativeFlamethrowerPauseDesc	Text	 [new]	Hiệu ứng bắn của Tháp phun lửa nay dừng khi thế giới Sáng tạo bị tạm dừng.
+Changelog Entries/creativePortalPauseDesc	Text	 [new]	Cổng dịch chuyển không còn tiếp tục nạp năng lượng khi thế giới Sáng tạo đang tạm dừng.
 Changelog Entries/critterTransformDesc	Text	 [new]	Sửa lỗi sinh vật nhờ biến đổi hình dạng không đúng.
 Changelog Entries/crystalMerchantItemMissingDesc	Text	 [new]	Sửa lỗi thiếu vật phẩm của thương nhân Khu pha lê.
 Changelog Entries/crystalMeteorMissingSpriteDesc	Text	 [new]	Sửa lỗi thiếu hình ảnh của thiên thạch pha lê.
 Changelog Entries/crystalSnailsCantDestroyDrillsDesc	Text	 [new]	Ốc pha lê không còn phá hủy được các máy khoan.
 Changelog Entries/cursorPivotInconsistenciesDesc	Text	 [new]	Đã sửa một số tình huống con trỏ hiển thị lệch với vị trí nhấp chuột được ghi nhận.
+Changelog Entries/customFilteringUIPickingDesc	Text	 [new]	Việc chọn bộ lọc nay dùng công trình lọc đang hoạt động, cho phép mod sử dụng giao diện lọc tùy chỉnh mà không cần sửa giao diện có sẵn.
 Changelog Entries/customizableMapMarkersDesc	Text	 [new]	Đã cải thiện nhiều tính năng của dấu bản đồ do người chơi đặt:
 Changelog Entries/cutsceneTheCoreLookupDesc	Text	 [new]	Sửa lỗi cắt scene khi tìm kiếm Lỗi (The Core).
+Changelog Entries/darkParticleEffectsDesc	Text	 [new]	Sửa lỗi một số hiệu ứng hình ảnh hiện tối ở các khu vực không có ánh sáng.
+Changelog Entries/daveTheDiverNewArmorSetDesc	Text	 [new]	Giới thiệu một bộ giáp mới, gồm:
+Changelog Entries/daveTheDiverNewDecorationsDesc	Text	 [new]	Giới thiệu 5 vật trang trí mới:
+Changelog Entries/daveTheDiverNewMerchantDesc	Text	 [new]	Giới thiệu thương nhân mới: Cobra, bán các vật phẩm độc quyền hợp tác.
+Changelog Entries/daveTheDiverNewMerchantIdolDesc	Text	 [new]	Giới thiệu Gói Oxy, triệu hồi Cobra khi đặt trong một căn phòng có thể ở được. Tìm thấy trong cảnh Hố Xanh.
+Changelog Entries/daveTheDiverNewPetsDesc	Text	 [new]	Giới thiệu 2 thú cưng mới:
+Changelog Entries/daveTheDiverNewSceneDesc	Text	 [new]	Giới thiệu một cảnh mới lấy chủ đề Dave the Diver: Hố Xanh, tìm thấy trong khu vực Biển chìm.
+Changelog Entries/daveTheDiverNewSnacksDesc	Text	 [new]	Giới thiệu 2 món ăn vặt mới:
+Changelog Entries/daveTheDiverNewWeaponDesc	Text	 [new]	Giới thiệu vũ khí mới: Súng Lao Móc, tìm thấy trong cảnh Hố Xanh.
 Changelog Entries/deathMarkerColorDesc	Text	 [new]	Sửa lỗi màu của đánh dấu điểm chết.
 Changelog Entries/deathMarkerIncorrectNameDesc	Text	 [new]	Sửa lỗi tên của đánh dấu điểm chết bị sai.
 Changelog Entries/decreasedVariousTransportationCostsDesc	Text	 [new]	Giảm chi phí chế tạo của thuyền, xe go-kart, Cổng Dịch Chuyển và Lò Rèn Đường Sắt.
 Changelog Entries/dedicatedServerSteamInitCrashDesc	Text	 [new]	Sửa lỗi crash khi khởi tạo server Steam chuyên dụng.
 Changelog Entries/delayCircuitRefreshFixDesc	Text	 [new]	Sửa lỗi làm mới mạch điện có tính năng trễ.
+Changelog Entries/destroyedMagicMirrorMenuDesc	Text	 [new]	Menu tùy chỉnh nhân vật nay đóng khi Gương Phép đang sử dụng bị phá hủy.
 Changelog Entries/destructibleWildernessDebrisDesc	Text	 [new]	Thêm các mảnh vỡ có thể phá hủy ở Khu hoang dã.
 Changelog Entries/detectSDLoadErrorDesc	Text	 [new]	Thêm khả năng phát hiện lối nạp trên Steam Deck.
 Changelog Entries/dirtWaterFishingInCrystalDesc	Text	 [new]	Sửa lỗi câu cá ở vùng nước bẩn trong Khu pha lê.
@@ -389,9 +435,11 @@ Changelog Entries/dungeonRoomsOutsideRadiusDesc	Text	 [new]	Đã sửa lỗi cá
 Changelog Entries/electricalObjectsNowTryToSendEveryTickDesc	Text	 [new]	Các thiết bị điện giờ cố gắng truyền điện ở mỗi nhịp.
 Changelog Entries/electricalUiImprovementsDesc	Text	 [new]	Cải thiện giao diện của hệ thống điện.
 Changelog Entries/electricitySourcesNoLongerFlickerElectricityDesc	Text	 [new]	Nguồn điện không còn nhấp nháy dòng điện.
+Changelog Entries/emptyLabelChecksDesc	Text	 [new]	Game nay bỏ qua bước kiểm tra xem nhãn rương có cần xóa không nếu nhãn đã trống.
 Changelog Entries/epicAchievementsStopWorkingDesc	Text	 [new]	Sửa lỗi thành tựu Epic ngừng hoạt động.
 Changelog Entries/epicUnleashedCCTrophyDesc	Text	 [new]	Sửa lỗi thành tựu Epic Van khỏi Content Creator bí ẩn.
 Changelog Entries/excavDestructiblePlacementDesc	Text	 [new]	Sửa lỗi đất các vật thể có thể phá hủy ở Đảo mỏ.
+Changelog Entries/excavSceneFixDesc	Text	 [new]	Sửa lỗi các ô tile đặt sai trong một trong các cảnh giải đố ở khu vực Khu khai quật.
 Changelog Entries/excavationPuzzleGauntletFixDesc	Text	 [new]	Sửa lỗi găng tay trong câu đố Khu khai quật.
 Changelog Entries/excavationPuzzleLeadFixDesc	Text	 [new]	Sửa lỗi dây dẫn trong câu đố Khu khai quật.
 Changelog Entries/explosiveWallPoisonEffectDesc	Text	 [new]	Sửa lỗi tương nổ gây ra hiệu ứng độc chứa đúng mực.
@@ -421,72 +469,137 @@ Changelog Entries/fallbackWorldGenerationDesc	Text	 [new]	Sửa lỗi tạo th�
 Changelog Entries/filtersWorkOnFishingNetsAndCritterCatcherDesc	Text	 [new]	Bộ lọc giờ hoạt động với lưới câu cá và dụng cụ bắt sinh vật.
 Changelog Entries/fishingRodFlickerDesc	Text	 [new]	Dây câu của người chơi khác không còn nhấp nháy khi bạn di chuyển.
 Changelog Entries/fiveContributorItemsDesc	Text	 [new]	Thêm 5 vật phẩm từ các nhà đóng góp.
+Changelog Entries/fix131bedDesc	Text	 [new]	Sửa lỗi có thể khiến người chơi bị kẹt khi bị đẩy vào giường bởi lực giật của vũ khí tầm xa hoặc đòn lao của dao găm.
+Changelog Entries/fix131destructibleVariationDesc	Text	 [new]	Đã xóa một biến thể Thùng Cổ Đại Lớn bị trùng khỏi danh mục khu vực Tàn tích bị lãng quên trong giao diện Sáng tạo.
+Changelog Entries/fix131scepterDesc	Text	 [new]	Tất cả các Trượng có tấn công phụ nay dùng chung hoạt ảnh chuẩn bị.
+Changelog Entries/fix131stoolDesc	Text	 [new]	Kẻ địch nay có thể phá hủy các ghế đẩu mà trước đây chúng không thể gây sát thương.
+Changelog Entries/fix131wormAggroDesc	Text	 [new]	Thú cưng và tay sai nay có thể tấn công giun trong chế độ Sáng tạo.
 Changelog Entries/fixAdvancedAutomationTableLightDesc	Text	 [new]	Đã sửa lỗi ánh sáng từ Bàn Tự Động Hóa Nâng Cao còn sót lại vài giây sau khi đã bị phá hủy.
 Changelog Entries/fixAssigningPauseSoftlockDesc	Text	 [new]	Sửa lỗi gắn phím tạm dừng gây kết trần.
+Changelog Entries/fixAtlanteanWormRunawayResetDesc	Text	 [new]	Sửa lỗi Atlantean Worm nhân bản vô tận và làm game đơ khi nó đặt lại trong lúc mọi người chơi đều ở xa, ví dụ sau khi chết trong trận chiến. Các thế giới đã có thêm giun sẽ chỉ giữ lại một con khi được tải.
+Changelog Entries/fixAtlanteanWormTailStuckAfterResetDesc	Text	 [new]	Sửa lỗi các đoạn cuối của Atlantean Worm bị kẹt sau khi các phần của nó nối lại, sau khi người chơi rời khỏi trận chiến.
+Changelog Entries/fixAutoSalvageGrenadesDesc	Text	 [new]	Sửa lỗi khiến việc tự động tái chế Lựu đạn Dầu và Gói Nổ trả về sai nguyên liệu.
+Changelog Entries/fixBedRunThroughDesc	Text	 [new]	Sửa lỗi nhân vật nhấp nháy ra vào giường khi chạy xuyên qua một chiếc giường đã được nhận trong lúc giữ phím di chuyển.
 Changelog Entries/fixBirdBossMusicPlayingDesc	Text	 [new]	Đã sửa lỗi nhạc của Azeos lại phát sau khi nó đã bị đánh bại.
 Changelog Entries/fixBoatBlockingPlacementDesc	Text	 [new]	Sửa lỗi thuyền cản trở việc đặt vật phẩm.
+Changelog Entries/fixBombScarabVisorGlowDesc	Text	 [new]	Mặt Nạ Bọ Hung Bom nay phát ra ánh sáng nhỏ khi được đeo, giống các loại mũ giáp khác có chi tiết phát sáng.
+Changelog Entries/fixChakramThroughWallsDesc	Text	 [new]	Sửa lỗi đạn Vòng Phi Galaxite xuyên qua tường khi người chơi ném chúng lúc đứng ngay sát tường.
 Changelog Entries/fixChatLayeringIssueDesc	Text	 [new]	Chữ trò chuyện không còn hiển thị đè lên các giao diện khác.
 Changelog Entries/fixClaimedBedCleanupDesc	Text	 [new]	Sửa lỗi giường đã được nhãn hiệu không thể xóa bỏ.
+Changelog Entries/fixControllerStuckInPouchSlotsDesc	Text	 [new]	Sửa lỗi con trỏ tay cầm bị kẹt khi di chuyển lên từ các ô túi đựng đồ trong túi đồ lớn, ví dụ khi đang trang bị Túi dạ dày Ghorm.
+Changelog Entries/fixCookbookDuplicateIngredientDesc	Text	 [new]	Sửa lỗi sách công thức đánh dấu các công thức cần hai nguyên liệu giống nhau là sẵn sàng nấu khi người chơi chỉ có một nguyên liệu đó.
 Changelog Entries/fixCritterWrongDirectionTerrariumDesc	Text	 [new]	Sửa lỗi sinh vật nhỏ nhìn sai hướng trong họ sinh thật.
 Changelog Entries/fixCrittersVisibleInTerrariumDesc	Text	 [new]	Sửa lỗi sinh vật nhỏ không hiển thị trong hố sinh thật.
 Changelog Entries/fixCrystalSnailAggroDesc	Text	 [new]	Sửa lỗi ốc pha lê tấn công không đúng mực.
+Changelog Entries/fixDresserClosingOtherMenusDesc	Text	 [new]	Đi khỏi Tủ quần áo hoặc Tủ quần áo Rùng Rợn không còn đóng các menu đang mở khác, như rương hay bàn chế tạo, nếu chúng không được mở từ tủ đó.
+Changelog Entries/fixEffectDedupQuantizationDesc	Text	 [new]	Sửa lỗi người chơi trong chế độ nhiều người thấy thêm một hiệu ứng chém thứ hai sau các đòn rìu tích lực.
 Changelog Entries/fixElectricExplosionsDuplicationDesc	Text	 [new]	Sửa lỗi vụ nổ điện bị tạo ra nhân đôi.
 Changelog Entries/fixEnemiesIgnoringAttackersDesc	Text	 [new]	Đã sửa lỗi một số kẻ địch bỏ qua đòn tấn công của người chơi từ xa.
+Changelog Entries/fixExcavationScenesInBorderDesc	Text	 [new]	Sửa lỗi cảnh Đền thờ Titan và các cảnh khác trong khu vực Khu khai quật đôi khi sinh ra bên trong các bức tường không thể phá hủy ở rìa khu vực. Bản sửa này chỉ áp dụng cho những khu vực của thế giới chưa được sinh ra.
 Changelog Entries/fixGalaxiteTurretDestroyDelayDesc	Text	 [new]	Sửa lỗi trễ khi phá hủy tháp súng Galaxite.
 Changelog Entries/fixGiantCicadaBossNeverHealingDesc	Text	 [new]	Sửa lỗi boss Ve sầu khổng lồ không bao giờ hồi máu.
 Changelog Entries/fixGodModeCreativeModeDesc	Text	 [new]	Sửa lỗi chế độ bất tử trong chế độ sáng tạo.
+Changelog Entries/fixGraphicalObjectOverloadDesc	Text	 [new]	Sửa lỗi các hàm nạp chồng của khối dữ liệu đối tượng đồ họa không đưa đúng đối tượng đồ họa vào pool.
 Changelog Entries/fixGroundSlimeOnGlassBridgeDesc	Text	 [new]	Sửa lỗi nhám nhọn trên cầu kính.
 Changelog Entries/fixHealOtherEntitiesDesc	Text	 [new]	Sửa lỗi trị thương cho các thực thể khác.
 Changelog Entries/fixHoldToCraftIssueWithLockedSlotsDesc	Text	 [new]	Sửa lỗi giữ chuột để chế tạo khi có ở đa khoa.
+Changelog Entries/fixHoverSlotErrorSpamDesc	Text	 [new]	Sửa lỗi thêm nguyên liệu vượt quá giới hạn khiến nhật ký lỗi bị spam quá mức, làm game bị giật.
 Changelog Entries/fixImmuneTakingRadiationDamageDesc	Text	 [new]	Đã sửa lỗi một số kẻ địch có thể nhận sát thương bức xạ dù lẽ ra phải miễn nhiễm.
+Changelog Entries/fixIncubatorNewItemMessageDesc	Text	 [new]	Sửa lỗi các vật phẩm được thông báo là vật phẩm mới trong trò chuyện khi chúng được sản xuất xong trong Lò Ấp Trứng hoặc bàn chế tạo khác sau khi người chơi đã đóng giao diện của nó.
 Changelog Entries/fixInvisibleCrystalMeteorsDesc	Text	 [new]	Sửa lỗi thiên thạch pha lê bị vô hình.
 Changelog Entries/fixItemsMissingAfterDestroyingChestDesc	Text	 [new]	Đã sửa lỗi vật phẩm có thể biến mất nếu được đặt vào rương đúng lúc rương bị phá hủy.
 Changelog Entries/fixLifeStealConditionDesc	Text	 [new]	Sửa lỗi điều kiện hút sinh lực.
+Changelog Entries/fixLoadedCreaturesActivationDistanceDesc	Text	 [new]	Sửa lỗi sinh vật đôi khi được kích hoạt trước các vật thể xung quanh ở những khu vực chưa được ghé thăm kể từ khi thế giới được tải, khiến chúng có thể xuyên qua các vật thể như hàng rào và cửa.
 Changelog Entries/fixLocksRemainingAfterDeathDesc	Text	 [new]	Sửa lỗi khóa còn sót lại sau khi chết.
 Changelog Entries/fixManaNotShareCooldownDesc	Text	 [new]	Sửa lỗi mana không dùng chung thời gian hồi chiều.
+Changelog Entries/fixMerchantClaimingMultipleBedsDesc	Text	 [new]	Sửa lỗi thương nhân chiếm nhiều giường cùng lúc sau khi giường của họ bị phá hủy và họ chuyển sang một giường mới.
+Changelog Entries/fixMetalTableLegsDesc	Text	 [new]	Sửa lỗi Bàn Kim Loại đặt chồng trực tiếp lên nhau trông giống như một chiếc bàn xếp chồng lên chiếc bàn khác.
+Changelog Entries/fixMinionAttackSpeedTalentDesc	Text	 [new]	Tài năng Đàn Thuộc Hội trong cây kỹ năng Triệu hồi nay hiển thị chính xác phần thưởng nhận được từ máu tối đa của người chơi.
+Changelog Entries/fixMinionsBlockingDiggingDesc	Text	 [new]	Sửa lỗi tay sai được triệu hồi có thể ngăn người chơi đào bằng xẻng.
 Changelog Entries/fixMinionsPetsTeleportNearEnemiesDesc	Text	 [new]	Sửa lỗi lính triệu hồi và thu cùng dịch chuyển gần kẻ địch.
 Changelog Entries/fixMissingShortcutWindowToggleDesc	Text	 [new]	Đã sửa lỗi phím tắt để bật/tắt cửa sổ phím tắt không hiển thị.
+Changelog Entries/fixMissingUrschleimSegmentsDesc	Text	 [new]	Sửa lỗi Urschleim có thể xuất hiện với thân bị thiếu các đoạn.
+Changelog Entries/fixModListTextDisappearingDesc	Text	 [new]	Sửa lỗi chữ biến mất ở mọi menu sau khi bật hoặc tắt liên tiếp nhiều mod trong menu Mod.
 Changelog Entries/fixNavigationIssueWithSignDesc	Text	 [new]	Sửa lỗi lỗi di chuyển khi dùng biển báo.
 Changelog Entries/fixNetworkTooltipUpdateDesc	Text	 [new]	Sửa lỗi cập nhật thông báo qua mạng.
+Changelog Entries/fixNimruzaCicadasWanderingToCoreDesc	Text	 [new]	Sửa lỗi ve sầu do Nimruza, Nữ hoàng của những cồn cát bị chôn vùi, sinh ra có thể đi lang thang về phía Lõi.
+Changelog Entries/fixOmorothTornadoVisibilityDesc	Text	 [new]	Sửa lỗi lốc xoáy của Omoroth và cơn gió xoáy của Core Commander bị thiếu một phần hiệu ứng, khiến chúng khó nhìn thấy.
+Changelog Entries/fixOmorothWhirlpoolPlacementDesc	Text	 [new]	Không còn có thể đặt khối và vật thể lên trên các xoáy nước của Omoroth.
+Changelog Entries/fixOneHeadedNilipedesDesc	Text	 [new]	Sửa lỗi Nilipede đôi khi mất một phần thân sau khi người chơi đi rất xa khỏi chúng.
+Changelog Entries/fixOutlinePackedSpritesDesc	Text	 [new]	Sửa lỗi một số vật thể như Ghế Đẩu Đồng Cỏ Phục Sinh bị trắng hoàn toàn thay vì hiện viền khi di chuột qua.
 Changelog Entries/fixOverlayUnderlaySpritesInvisibleDesc	Text	 [new]	Đã sửa lỗi lồng nuôi gia súc có thể đổi nhẹ màu sắc khi đặt lên thanh hành động.
 Changelog Entries/fixPasteIssueInTextBoxesDesc	Text	 [new]	Sửa lỗi dẫn văn bản vào các ô nhập liệu.
 Changelog Entries/fixPetsAutoremovedWhenDroppedDesc	Text	 [new]	Sửa lỗi thú cưng tự động bị xóa khi được thả ra.
 Changelog Entries/fixPlacingThingsOnWallsElectricalDoorDesc	Text	 [new]	Nay không thể đặt vật lên những bức tường đang nối với Cửa Điện hoặc Cổng Hạ Điện.
 Changelog Entries/fixPlacingThroughWallsDesc	Text	 [new]	Nay không thể đặt vật xuyên trực tiếp qua bức tường.
+Changelog Entries/fixPooledChestGlowDesc	Text	 [new]	Sửa lỗi rương boss và các rương khác đôi khi hiện sai ánh sáng, hoặc phát sáng khi không nên, sau khi rời khỏi rồi quay lại một khu vực.
+Changelog Entries/fixPouchHotbarSlotSelectionDesc	Text	 [new]	Sửa lỗi khi chọn một ô túi đựng đồ từ thanh phím tắt trước khi túi đồ được mở, việc này có thể khiến vật phẩm đang cầm hoặc lựa chọn trên thanh phím tắt không được cập nhật.
+Changelog Entries/fixPressurePedestalFarAwayDesc	Text	 [new]	Sửa lỗi Bệ Áp Lực không phản ứng khi vật phẩm được đặt lên hoặc lấy ra khỏi bệ khi không có người chơi nào ở gần. Giờ đây chúng hoạt động ở mọi khoảng cách, nên các mạch điện được kết nối sẽ cập nhật đúng như mong đợi.
+Changelog Entries/fixRecallIdolDeathGravesDesc	Text	 [new]	Sửa lỗi chết đúng lúc Tượng Triệu Hồi vừa nạp xong sẽ tạo ra nhiều bia mộ không thể phá hủy.
 Changelog Entries/fixReflectionFromUndergroundAndProximityDesc	Text	 [new]	Đã sửa lỗi Máy Phát Điện Hạ Thấp, Cảm Biến Khoảng Cách Kẻ Địch và Cảm Biến Khoảng Cách Nhà Thám Hiểm phản chiếu lên các ô Sàn Kính liền kề.
+Changelog Entries/fixRemotePlayerLoadoutGlowDesc	Text	 [new]	Sửa lỗi người chơi khác trong chế độ nhiều người đôi khi hiện ánh sáng, hoặc hiển thị hiệu ứng trang bị khác, từ một bộ trang bị mà họ không dùng.
+Changelog Entries/fixRevealExploredAreasDesc	Text	 [new]	Sửa lỗi lệnh console revealExploredAreas để lệnh này hoạt động trở lại trên bản PC.
+Changelog Entries/fixRiftLensDoorsDesc	Text	 [new]	Không còn có thể dịch chuyển xuyên qua cửa đang đóng bằng Thấu Kính Khe Nứt.
+Changelog Entries/fixSahabarSelfDamageDesc	Text	 [new]	Sửa lỗi S.A.H.A.B.A.R. tự gây sát thương cho bản thân bằng các vụ nổ và lửa từ cối bắn của nó.
 Changelog Entries/fixSaveRollbackCopiedWorldsDesc	Text	 [new]	Sửa lỗi lưu trữ lùi lại cho các thế giới được sao chép.
+Changelog Entries/fixShieldBlocksMortarsDesc	Text	 [new]	Sửa lỗi kẻ địch có khiên, như Geobot Miner, chặn các đòn từ Pháp trượng sao băng nhỏ và Pháp trượng sao băng ở phía không có khiên.
+Changelog Entries/fixShieldReleaseSmearDesc	Text	 [new]	Sửa lỗi khiến vũ khí đang cầm thoáng hiện vệt đòn tấn công khi người chơi hạ khiên xuống.
 Changelog Entries/fixShortcutsWindowToggleNotVisibleDesc	Text	 [new]	Sửa lỗi của số phím tắt không hiển thị khi bấm tổ hợp phím.
 Changelog Entries/fixSlowDataBlockLoadingDesc	Text	 [new]	Sửa lỗi nạp khỏi dữ liệu bị chậm.
 Changelog Entries/fixSpawningRemovingImmuneTilesDesc	Text	 [new]	Sữa lợi tạo ra ở đất miễn nhiễm.
 Changelog Entries/fixSpawningRemovingIndestructibleTilesDesc	Text	 [new]	Sửa lỗi tạo ra ở đất không thể phá hủy.
+Changelog Entries/fixStarlightNautilusAchievementDesc	Text	 [new]	Sửa lỗi thành tích "Hóa thạch huyền thoại" đôi khi không mở khóa khi bắt được Ốc Anh Vũ Ánh Sao trong lúc dùng mồi và nhanh chóng thả câu lại.
+Changelog Entries/fixSteamOverlayStuckShiftDesc	Text	 [new]	Sửa lỗi thanh phím tắt không cuộn và đuốc vẫn được trang bị sau khi đóng lớp phủ Steam bằng nút đóng.
 Changelog Entries/fixTextAndTranslations1205Desc	Text	 [new]	Sửa lỗi văn bản và bản dịch cho bản cấp 1.20.5.
 Changelog Entries/fixTitansBreathInfiniteAttackDesc	Text	 [new]	Sửa lỗi vũ khí Titan Breath tấn công vô hạn.
 Changelog Entries/fixTooManyNymphsSpawnedDesc	Text	 [new]	Sửa lỗi tạo ra quá nhiều ấu trùng ve sầu.
+Changelog Entries/fixTrailDamageDesc	Text	 [new]	Sửa lỗi các đòn tấn công phụ của Rune Song, Crystal Shard Club và Void Club gây ít sát thương hơn mức dự định.
 Changelog Entries/fixUndergroundGeneratorsBelowBridgesDesc	Text	 [new]	Máy Phát Điện Hạ Thấp sẽ không còn nằm bên dưới các ô cầu.
+Changelog Entries/fixVisualModGlitchDesc	Text	 [new]	Sửa lỗi thực thể dùng ObjectID.None khiến nhân vật người chơi cầm đối tượng đồ họa đại diện của thực thể đó trong game, ngay cả khi không có gì được chọn trên thanh phím tắt.
+Changelog Entries/fixedAudioMixerGroupRoutingDesc	Text	 [new]	Sửa lỗi một số nhạc cụ và âm thanh giao diện không được gán đúng vào nhóm mixer.
+Changelog Entries/fixedBombScarabArmorDropAmountsDesc	Text	 [new]	Bọ Hung Bom nay chỉ rơi ra một món giáp mỗi lần.
+Changelog Entries/fixedCharacterSleepVisualsDesc	Text	 [new]	Sửa lỗi nhân vật có thể vẫn hiển thị trạng thái ngủ sau khi rời khỏi thế giới khi đang ngủ hoặc chuyển nhân vật.
+Changelog Entries/fixedCharacterStatsScrollDesc	Text	 [new]	Cửa sổ chỉ số nhân vật không còn cuộn khi đang duyệt túi đồ.
 Changelog Entries/fixedCharactersNotAppearingCorrectlyDesc	Text	 [new]	Sửa lỗi nhân vật hiển thị không đúng trong màn hình.
+Changelog Entries/fixedColossalAmoebaDuplicateDeathEffectsDesc	Text	 [new]	Amip Khổng Lồ không còn phát các hiệu ứng phá hủy trùng lặp khi bị đánh bại.
+Changelog Entries/fixedCoreCommanderMusicRestartingDesc	Text	 [new]	Sửa lỗi nhạc liên tục bị phát lại trong trận chiến với Core Commander.
 Changelog Entries/fixedDesertGuardianPantsArmorFishingLootDesc	Text	 [new]	Sửa lỗi quân bộ giáp Cảnh vệ Sa mạc không rơi khi câu cá.
+Changelog Entries/fixedFloatyMoldGroundCleanupDesc	Text	 [new]	Sửa lỗi không thể xúc phần mặt đất được đặt lên trên vật trang trí sinh ra tự nhiên trong khu vực phụ Nấm Mốc.
 Changelog Entries/fixedGodModeDesertChestsDesc	Text	 [new]	Đã sửa lỗi chế độ thần trong thế giới Sáng Tạo không phá được Rương Hoàng Tử Sa Mạc Bị Khóa, Rương Hoàng Hậu Sa Mạc Bị Khóa, Rương Hoàng Vương Sa Mạc Bị Khóa và một số vật thể khác.
 Changelog Entries/fixedHoldToOpenSeasonalItemsDesc	Text	 [new]	Sửa lỗi giữ chuột để mở vật phẩm theo mùa.
 Changelog Entries/fixedInventorySortFullStackDesc	Text	 [new]	Đã sửa lỗi kết quả sắp xếp không nhất quán khi túi đồ chứa một chồng đầy.
+Changelog Entries/fixedMapMarkerRightClickCloseDesc	Text	 [new]	Nhấp chuột phải hai lần vào cùng một mẫu điểm đánh dấu trên bản đồ nay sẽ đóng menu tùy chỉnh.
+Changelog Entries/fixedMetalDestructiblesMapVisibilityDesc	Text	 [new]	Hộp Công Nghiệp Kim Loại và Hộp Công Nghiệp Gia Cố nay hiển thị trên bản đồ và bản đồ thu nhỏ.
+Changelog Entries/fixedMountHonkMapInputDesc	Text	 [new]	Thú cưỡi và Go-Kart không còn bấm còi khi người chơi tương tác với bản đồ.
 Changelog Entries/fixedPortalOutlineFlickerDesc	Text	 [new]	Đã sửa lỗi đường viền tương tác nhấp nháy khi đứng bên trong một Cổng Dịch Chuyển, khiến cổng không thể dùng được.
 Changelog Entries/fixedQuillRifleProjectileLifetimeDesc	Text	 [new]	Sửa lỗi thời gian tồn tại của dân Sùng Bút Long.
 Changelog Entries/fixedRangedCursorFlickerDesc	Text	 [new]	Đã sửa lỗi con trỏ chuột thoáng chớp về kiểu mặc định khi chuyển từ vũ khí diện rộng sang vũ khí tầm xa.
+Changelog Entries/fixedSledgeOreBoulderFeedbackDesc	Text	 [new]	Búa Tạ nay hiển thị phản hồi đúng khi không thể khai thác một tảng quặng.
 Changelog Entries/fixedTeleportPlacementCursorSnapDesc	Text	 [new]	Đã sửa lỗi con trỏ đặt vật đôi khi trượt vào từ ngoài màn hình sau khi dịch chuyển thay vì xuất hiện ngay tại đúng vị trí.
 Changelog Entries/fixedTextandTranslations1300Desc	Text	 [new]	Đã sửa một số văn bản và bản dịch trong game.
+Changelog Entries/fixedVeilCruxPedestalOverlapDesc	Text	 [new]	Sửa lỗi các phòng chồng lấn nhau trong Buồng của Veil Crux có thể ngăn một bệ xuất hiện.
 Changelog Entries/flamethrowerTurretAttackWithoutPlayerDesc	Text	 [new]	Tháp phun lửa không còn tấn công khi không có người chơi.
 Changelog Entries/fontsWithExtraPixelDesc	Text	 [new]	Đã loại bỏ những điểm ảnh thừa không mong muốn ở một số ký tự font, ví dụ như @ trong font Latin.
 Changelog Entries/forceSleepFixDesc	Text	 [new]	Sửa lỗi cưỡng chế ngự.
 Changelog Entries/fourNewAchievementsDesc	Text	 [new]	Thêm 4 thành tựu mới.
+Changelog Entries/freeWeekendReenterWorldDesc	Text	 [new]	Sửa lỗi khiến người chơi Steam Free Weekend không thể vào thế giới.
 Changelog Entries/friendlyExplosionDamageDecreasedDesc	Text	 [new]	Giám sát thường vụ nổ gây ra cho đồng đội.
 Changelog Entries/gainManaOnCritTalantChangeDescDesc	Text	 [new]	Sửa lỗi kỹ năng Nhận mana khi chí mạng khi thay đổi điểm kỹ năng.
 Changelog Entries/gamepadHintsInMapUIDesc	Text	 [new]	Đã điều chỉnh khoảng cách của chú thích tay cầm trong giao diện bản đồ để tránh chồng lấn.
+Changelog Entries/gamepadRepairMouseGraphicStuckDesc	Text	 [new]	Sửa lỗi các biểu tượng con trỏ sửa chữa và gia cố vẫn hoạt động sau khi đóng giao diện Trạm Tái Chế và Sửa Chữa bằng tay cầm.
 Changelog Entries/gardeningSkillBalanceDesc	Text	 [new]	Cần thu hoạch ít cây hơn để kiếm điểm kỹ năng Làm Vườn ở giai đoạn đầu.
+Changelog Entries/ghostComponentCapIncreaseDesc	Text	 [new]	Tăng giới hạn ghost component từ 256 lên 512.
 Changelog Entries/godModeDurabilityDesc	Text	 [new]	Chế độ bắt từ giờ vô hiệu hóa độ bền của vật phẩm.
+Changelog Entries/godModeExplosiveWallRemovalDesc	Text	 [new]	Sửa lỗi khi gỡ bỏ tường nổ trong thế giới Sáng tạo lúc bật chế độ bất tử khiến chúng phát nổ và kích hoạt các tường nổ gần đó.
 Changelog Entries/gokartHandlingTweaksDesc	Text	 [new]	Tăng độ ngoái và giảm quán tính trên mọi xe go-kart.
+Changelog Entries/grapplingHookEquipmentSwapCrashDesc	Text	 [new]	Sửa lỗi game bị văng khi đổi vật phẩm tay phụ hoặc bộ trang bị trong lúc dùng Móc Câu hoặc Móc Câu Mạ Vàng.
 Changelog Entries/gravestoneMarkerOverWaypointDesc	Text	 [new]	Sửa lỗi đánh dấu mô nằm trên điểm dừng chân.
 Changelog Entries/gravestonesDontBlockWaypointsDesc	Text	 [new]	Mộ không còn chặn trở các điểm dừng chân.
+Changelog Entries/hiddenBossAttacksDesc	Text	 [new]	Sửa lỗi một số đòn tấn công và hiệu ứng của Core Commander đôi khi không hiển thị.
+Changelog Entries/hideMapButtonHintsDesc	Text	 [new]	Gợi ý nút không chính xác không còn hiển thị trong menu tùy chỉnh điểm đánh dấu trên bản đồ khi dùng tay cầm.
 Changelog Entries/hideVersionTextDesc	Text	 [new]	Thêm tùy chọn ấn văn bản phiên bản.
 Changelog Entries/highlightSelectedItemInInventoryDesc	Text	 [new]	Thêm khả năng nhìn thấy ô đang được chọn khi mở túi đồ, kể cả khi ô đó không thuộc thanh hành động.
+Changelog Entries/hiveFigurineMaterializerDesc	Text	 [new]	Tượng Ấu Trùng Tổ và Tượng Ấu Trùng Tổ Lớn nay sinh ra đúng biến thể ấu trùng trong Máy Tạo Vật.
 Changelog Entries/hoeWiresUnderBeltsFixDesc	Text	 [new]	Sửa lỗi đặt dây điện dưới băng tải bằng cước.
 Changelog Entries/hologramPodShowEverythingInCreativeModeDesc	Text	 [new]	Nay Quan Cầu Hình Cổ Đại chứa toàn bộ vật phẩm có thể chế tạo trong thế giới Sáng Tạo.
 Changelog Entries/hologramPodTitlesDesc	Text	 [new]	Thêm tiêu đề cho các tổ hình ảnh.
@@ -494,9 +607,11 @@ Changelog Entries/hydraBossInitialAnimationNotPlayingDesc	Text	 [new]	Đã sửa
 Changelog Entries/hydraSummonItemsInHologramPodDesc	Text	 [new]	Vật phẩm triệu hồi Hydra giờ hiển thị trong tờ hình ảnh.
 Changelog Entries/impersonatorSyndromeAchievementFixDesc	Text	 [new]	Sửa lỗi thành tựu liên quan đến kẻ giả mạo.
 Changelog Entries/improveReadabilityShortcutsWindowDesc	Text	 [new]	Cải thiện khả năng đọc trong cửa sổ Phím tắt
+Changelog Entries/improvedCartographyTableProtocolDesc	Text	 [new]	Cải thiện cách Bàn Bản Đồ chia sẻ thông tin bản đồ. Khi bạn đang mở bàn, giờ đây bạn luôn nhận được thông tin bản đồ mới nhất từ máy chủ, bao gồm thông tin do người chơi khác chia sẻ khi cùng tương tác với bàn.
 Changelog Entries/improvedCombatTextDisplayDesc	Text	 [new]	Cải thiện hiển thị văn bản chiến đấu.
 Changelog Entries/improvedNamesTextsTranslations1210Desc	Text	 [new]	Cải thiện tên, văn bản và bản dịch cho bản cấp 1.21.0.
 Changelog Entries/improvedTrophySummoningItemDescDesc	Text	 [new]	Đã cải thiện mô tả cho tất cả Tượng Binh và một số vật phẩm triệu hồi boss.
+Changelog Entries/increaseDropRateOfVoidTrophiesDesc	Text	 [new]	Tăng tỉ lệ rơi tượng nhỏ của Void Caveling, Void Caveling Shaman và Void Caveling Brute.
 Changelog Entries/increaseMagicBarrierStatDesc	Text	 [new]	Đã tăng hệ số Khiên Phép trên trang bị, nay gần như mạnh gấp đôi ở cấp nâng tối đa.
 Changelog Entries/increaseNatureCicadaHealthDesc	Text	 [new]	Tăng lượng máu cho Vệ Sầu thiên nhiên.
 Changelog Entries/increasedControllerVibrationDesc	Text	 [new]	Tăng cường độ rung của tay cầm.
@@ -504,16 +619,24 @@ Changelog Entries/increasedDropChanceForNinjaArmorDesc	Text	 [new]	Tăng tỉ l�
 Changelog Entries/increasedGearDropChanceDesc	Text	 [new]	Đã tăng tỉ lệ rơi trang bị của các boss sau:
 Changelog Entries/increasedMechanicalPartsSoldByMerchantDesc	Text	 [new]	Tăng số linh kiện cơ khí được bán lại bởi thương nhân.
 Changelog Entries/increasedTinOreDesc	Text	 [new]	Đã tăng lượng Quảng Thiếc tìm thấy trong hệ sinh thái hang đất sét.
+Changelog Entries/introControllerButtonPromptDesc	Text	 [new]	Sửa lỗi lời nhắc bỏ qua đoạn giới thiệu hiển thị biểu tượng nút Xbox khi dùng tay cầm PlayStation.
 Changelog Entries/introduceCasualCharacterTypeDesc	Text	 [new]	Giới thiệu kiểu nhân vật Nhẹ nhàng (Casual).
 Changelog Entries/ironWorkbenchWoodPlankCostDesc	Text	 [new]	Cân bằng lại chi phí ván gỗ để chế tạo bàn thép.
 Changelog Entries/itemCollectorTeleportEffectsDesc	Text	 [new]	Thêm hiệu ứng dịch chuyển cho máy thu gom vật phẩm.
+Changelog Entries/keyboardMapBindingsDesc	Text	 [new]	Phím tắt bàn phím nay hoạt động để di chuyển bản đồ.
 Changelog Entries/labelingChestsDesc	Text	 [new]	Thêm khả năng đặt tên cho các rương.
 Changelog Entries/lagSpikeBossOffscreenDesc	Text	 [new]	Giảm hiện tượng dựng hình khi boss ở ngoài màn hình.
+Changelog Entries/largeObjectPlacementAnimationDesc	Text	 [new]	Sửa lỗi hoạt ảnh đặt không chạy đối với Cây Thiên Đường và một số vật thể lớn khác.
 Changelog Entries/largePotionPouchInsteadOfSmallFromSolariteChestDesc	Text	 [new]	Rương Pha Lê Mặt Trời Bị Khóa nay có cơ hội rơi Túi Bình Pha Lê Lớn thay vì Túi Bình Pha Lê.
 Changelog Entries/largeQuarryTimberRotatesCorrectlyDesc	Text	 [new]	Sửa lỗi gỗ dài từ mỏ đá bị xoay sai khi được đặt.
+Changelog Entries/largeVesselShadowCleanupDesc	Text	 [new]	Sửa lỗi Bình Hoa Sa Mạc Lớn và Bình Hoa Ốc Đảo Lớn để lại bóng của chúng khi bị phá hủy.
+Changelog Entries/larvaTargetDynamoDesc	Text	 [new]	Ấu Trùng Lớn một lần nữa nhắm vào Dynamo Động Học.
 Changelog Entries/lessIntrusiveLocalizationWarningsDesc	Text	 [new]	Giảm các cảnh báo bản dịch gây phiền.
+Changelog Entries/linuxPlayfabHangDesc	Text	 [new]	Sửa lỗi game bị đơ khi cố thoát sau khi rời khỏi một thế giới.
+Changelog Entries/loadoutHealthBarScalingDesc	Text	 [new]	Sửa lỗi thanh máu thoáng giảm khi chuyển sang một bộ trang bị có máu tối đa cao hơn.
 Changelog Entries/lockedChestsFlickerFixDesc	Text	 [new]	Rương Bị Khóa không còn nhấp nháy trong một giây sau khi được mở.
 Changelog Entries/longDistanceAmbientAudioCuesDesc	Text	 [new]	Thêm âm thanh không gian từ xa phát ngẫu nhiên cho các boss sau:
+Changelog Entries/longWorldNameTruncationDesc	Text	 [new]	Tên thế giới dài nay được rút gọn trong menu tạm dừng để không đè lên danh sách người chơi đang kết nối.
 Changelog Entries/madeElectricalDoorPaintableDesc	Text	 [new]	Cửa điện giờ có thể được sơn màu.
 Changelog Entries/madeRobotArmFilterableDesc	Text	 [new]	Cánh tay robot giờ có thể dùng bộ lọc được.
 Changelog Entries/magicMirrorNakedDesc	Text	 [new]	Sửa lỗi gương pháp thuật hiển thị người chơi thiếu răng họa khi kích hoạt.
@@ -531,6 +654,7 @@ Changelog Entries/mapMarkerIconDelayDesc	Text	 [new]	Sửa lỗi trễ khi hiể
 Changelog Entries/masterVolumeControlDesc	Text	 [new]	Thêm điều chỉnh âm lượng tổng thể.
 Changelog Entries/meadowMilkCanNowBeCookedDesc	Text	 [new]	Sữa tự động có dùng mua giò có thể nấu ăn được.
 Changelog Entries/menuInitializeLoadTimeDesc	Text	 [new]	Giảm thời gian nạp khí khởi tạo menu.
+Changelog Entries/merchantSpawnInsideObjectsDesc	Text	 [new]	Sửa lỗi thương nhân đôi khi sinh ra bên trong vật thể và bức tường.
 Changelog Entries/minigunDisabledWhenBrokenDesc	Text	 [new]	Minigun giờ ngừng hoạt động khi bị hỏng.
 Changelog Entries/minionDetonatorNotAffectNaturallyDyingMinionsDesc	Text	 [new]	Máy kích nổ lính không còn ảnh hưởng đến các lính chết tự nhiên.
 Changelog Entries/minionDetonatorWrongSalvageMaterialDesc	Text	 [new]	Sửa lỗi vật liệu sai khi tái chế máy kích nổ lính.
@@ -549,18 +673,30 @@ Changelog Entries/modDependencyMarkerDesc	Text	 [new]	Thêm đánh dấu các mo
 Changelog Entries/modDevConsoleCommandsDesc	Text	 [new]	Thêm các lệnh console dành cho nhà phát triển mod.
 Changelog Entries/modListMenu	Text	 [new]	Đã thêm menu mod mới, hiển thị trạng thái nạp của các mod kèm tùy chọn sắp xếp lại thứ tự nạp cũng như nguồn cài đặt của chúng.
 Changelog Entries/modLocalizedDownloadSizeDesc	Text	 [new]	Hiển thị kích thước tải xuống của mod bằng ngôn ngữ đa địch.
+Changelog Entries/modObjectIdsIndependentOfLoadOrderDesc	Text	 [new]	Sửa lỗi ID của vật thể mod phụ thuộc vào thứ tự các mod được tải, có thể khiến các vật thể mod bị lẫn lộn khi thứ tự tải thay đổi.
+Changelog Entries/modSdkHidePlaceableObjectsDesc	Text	 [new]	Thêm nút gạt "Ẩn Vật Thể Có Thể Đặt" vào trình chỉnh sửa cảnh tùy chỉnh của ModSDK. Nút này ẩn các vật thể đã đặt trong chế độ xem cảnh để chỉ còn các ô tile hiển thị, giúp dễ tô ô tile hơn trong các cảnh có nhiều vật thể.
+Changelog Entries/modSdkTilePreviewButtonsDesc	Text	 [new]	Các ô tile không có biểu tượng trong trình chỉnh sửa cảnh tùy chỉnh của ModSDK nay có nút xem trước được tạo từ tấm sprite tileset thay vì một nút trống.
+Changelog Entries/modSdkWaterColorDesc	Text	 [new]	Nước được vẽ trong trình chỉnh sửa cảnh tùy chỉnh của ModSDK nay dùng màu trong game, giúp dễ phân biệt các loại nước hơn.
 Changelog Entries/moddableCustomScenesDesc	Text	 [new]	Công cụ tạo Scene tùy chỉnh nay có sẵn trong ModSDK sau khi hoàn tất quy trình nhập asset. Đóng gói các scene này vào một mod rồi nạp mod đó sẽ khiến chúng xuất hiện trong game.
 Changelog Entries/moddableExistingPrefabsDesc	Text	 [new]	Hầu hết vật thể trong game giờ có thể bị mod để thay đổi hành vi hoặc ngoại hình.
 Changelog Entries/moddableMapMarkersDesc	Text	 [new]	Dấu bản đồ của người chơi nay được cấu hình bằng MapMarkerIconDataBlock, giúp dễ dàng thêm biểu tượng mới hoặc thay thế biểu tượng cũ.
 Changelog Entries/moddedPoolDefaultSizeDesc	Text	 [new]	Điều chỉnh kích thước mặc định của bộ sưu tập mod.
+Changelog Entries/moddedTilesetTypesDesc	Text	 [new]	Sửa lỗi tileset mod dùng giá trị tilesetType nằm ngoài enum Tileset khiến các tileset khác bị mất.
 Changelog Entries/moddingCKUsesSDBsDesc	Text	 [new]	Core Keeper giờ sử dụng ScriptableObjects để hỗ trợ modding.
+Changelog Entries/moddingElectricityAmountAccessorsDesc	Text	 [new]	Thêm hai phương thức mới cho ElectricityConnectionCD là GetElectricityAmount và SetElectricityAmount, cho phép người làm mod lấy và đặt lượng điện.
 Changelog Entries/moddingGradientMapChangesDesc	Text	 [new]	Thay đổi ánh xạ màu gradient để hỗ trợ modding.
 Changelog Entries/moddingPlayerCustomizationTableChangesDesc	Text	 [new]	Thay đổi bằng tùy chỉnh nhân vật để hỗ trợ modding.
+Changelog Entries/moddingPugTextPreviewTranslationsDesc	Text	 [new]	Sửa lỗi xem trước PugText trong Mod SDK không hiển thị bản dịch từ TextDataBlocks.
+Changelog Entries/moddingSetSkillLevelCommandDesc	Text	 [new]	Lệnh console player.setSkill nay đặt kỹ năng về đúng cấp độ được cho, thay vì đặt kinh nghiệm của kỹ năng. Hành vi cũ có sẵn dưới dạng lệnh mới player.setSkillExp.
 Changelog Entries/moddingSpriteAssetChangesDesc	Text	 [new]	Thay đổi sprite asset để hỗ trợ modding.
 Changelog Entries/moddingSpriteAssetSkinChangesDesc	Text	 [new]	Thay đổi sprite asset skin để hỗ trợ modding.
 Changelog Entries/moddingSpriteObjectReferencesDesc	Text	 [new]	Thay đổi liên kết đối tượng sprite để hỗ trợ modding.
 Changelog Entries/moddingSteamWorksLoadingAddedDesc	Text	 [new]	Thêm từ khóa nạp SteamWorkShop để hỗ trợ modding.
+Changelog Entries/moddingWarnMissingModObjectsDesc	Text	 [new]	Khi tải một thế giới chứa vật phẩm hoặc vật thể đã đặt từ các mod không còn được cài đặt, game nay hiện cảnh báo trước, vì những vật thể đó sẽ bị xóa vĩnh viễn khỏi thế giới nếu người chơi vào.
+Changelog Entries/moddingWarnUnreadableModSaveDataDesc	Text	 [new]	Khi tải một thế giới, game nay hiện cảnh báo nếu một mod đã cài không đọc được dữ liệu lưu của chính nó, ví dụ sau khi bản cập nhật mod thay đổi định dạng lưu mà không có bước chuyển đổi. Nếu người chơi vào thế giới, dữ liệu đó sẽ bị mất ở lần lưu thế giới tiếp theo.
 Changelog Entries/moreCustomMapMarkersDesc	Text	 [new]	Thêm 4 biểu tượng dấu bản đồ mới và đổi kiểu các biểu tượng hiện có.
+Changelog Entries/mountCastTeleportEffectDesc	Text	 [new]	Hiệu ứng niệm dịch chuyển không còn kéo dài khi lên thú cưỡi hoặc vào phương tiện trong lúc đang niệm.
+Changelog Entries/mountDropsWhenKilledByBossesDesc	Text	 [new]	Thú cưỡi không còn bị xóa vĩnh viễn khi bị boss tấn công.
 Changelog Entries/mouseCursorSpriteAssetDesc	Text	 [new]	Thêm khả năng thay đổi hình ảnh con trỏ chuột qua mod.
 Changelog Entries/mouseGamepadMovementBlockDesc	Text	 [new]	Sửa lỗi chuột bị chặn khi dùng gamepad.
 Changelog Entries/movedLitFloorDesc	Text	 [new]	Di chuyển công thức chế tạo Sân phải sang viện tổ.
@@ -568,6 +704,7 @@ Changelog Entries/movedStorageFullCheckLocationDesc	Text	 [new]	Di chuyển vị
 Changelog Entries/movedTableSawDesc	Text	 [new]	Di chuyển công thức chế tạo Ban ca tô.
 Changelog Entries/msStoreCrashUponQuitDesc	Text	 [new]	Sửa lỗi crash khi thoát trò chơi trên Microsoft Store.
 Changelog Entries/multiSelectTrashDesc	Text	 [new]	Thêm khả năng chọn nhiều vật phẩm để vứt bỏ.
+Changelog Entries/mushroomGroundHoeFixDesc	Text	 [new]	Dùng cuốc để thu hoạch Moorshroom và Nấm Phát Sáng không còn xóa luôn Đất Phủ Rêu hoặc Rêu Void bên dưới chúng.
 Changelog Entries/mushroomWobbleDesc	Text	 [new]	Nấm giờ mềm nhũn và lắc lư theo khi bị bước qua, giống như cây.
 Changelog Entries/newAndImprovedLoadingAnimationDesc	Text	 [new]	Thêm hiệu ứng nạp mới và cải thiện.
 Changelog Entries/newArmorSetDreamerDesc	Text	 [new]	Thêm bộ giáp Mô mở.
@@ -583,6 +720,8 @@ Changelog Entries/newDespawnMinionMechanicDesc	Text	 [new]	Nay người chơi c�
 Changelog Entries/newMagicSkillTalentDesc	Text	 [new]	"Đã gỡ kỹ năng phép thuật 'Vững Chắc' (Giảm 5-25% độ trễ hồi Khiên Phép)
   * Độ trễ hồi Khiên Phép cơ bản đã giảm 25%.
   * Thêm kỹ năng phép thuật mới 'Phòng Thủ Tinh Thần' (Cộng 20-100% mana tối đa bổ sung vào Khiên Phép)"
+Changelog Entries/newMagicSkillTalentMagicBarrierDesc	Text	 [new]	Độ trễ nền của hồi phục Khiên phép đã được giảm 25%.
+Changelog Entries/newMagicSkillTalentMentalDefenseDesc	Text	 [new]	Thêm kỹ năng phép mới "Phòng Thủ Tinh Thần" (20–100% lượng mana tối đa tăng thêm được cộng thành khiên phép).
 Changelog Entries/newMaxHealthItemDesc	Text	 [new]	Thêm vật phẩm tăng tối đa màu.
 Changelog Entries/newMiningSummoningTomeDesc	Text	 [new]	Thêm sách triệu hồi chuyên dùng để khai thác.
 Changelog Entries/newOSTSlimeBossesDesc	Text	 [new]	Thêm nhạc nền mới cho các trận boss sau:
@@ -607,13 +746,29 @@ Changelog Entries/organizedItemsCreativeSubCat1300Desc	Text	 [new]	Đã sắp x�
 Changelog Entries/outlineIssuesDesc	Text	 [new]	Sửa lỗi đường viền hiển thị không đúng.
 Changelog Entries/outroNotPlayingGuestModeDesc	Text	 [new]	Sửa lỗi đoàn kết không phát trong chế độ khách.
 Changelog Entries/paintBrushToggleSizeDesc	Text	 [new]	Nay có thể chỉnh kích thước vùng tác động của mọi bút vẽ lên tới 5x5.
+Changelog Entries/perfAmbientSoundLoadingDesc	Text	 [new]	Giảm tình trạng giật khi di chuyển giữa các khu vực có âm thanh môi trường khác nhau. Các âm thanh môi trường vừa im lặng nay vẫn được giữ trong bộ nhớ vài giây phòng khi cần lại.
+Changelog Entries/perfClientTileUpdatesDesc	Text	 [new]	Giảm chi phí CPU để cập nhật địa hình xung quanh người chơi khi di chuyển trong thế giới.
+Changelog Entries/perfCustomSceneTablesDesc	Text	 [new]	Giảm bộ nhớ sử dụng bằng cách không giữ các bản sao dữ liệu cảnh tùy chỉnh không dùng đến nữa.
+Changelog Entries/perfEntityDisablingDesc	Text	 [new]	Giảm tình trạng giật khi khám phá bằng cách giảm chi phí tạm dừng các vật thể và sinh vật ở xa mọi người chơi.
+Changelog Entries/perfManagedLightUpdatesDesc	Text	 [new]	Cải thiện hiệu năng ở các khu vực có nhiều nguồn sáng, như các căn cứ được thắp đuốc.
+Changelog Entries/perfSpritePositionalDataCheckDesc	Text	 [new]	Giảm chi phí CPU khi cập nhật sprite mỗi khung hình, cải thiện hiệu năng ở các khu vực đông đúc.
+Changelog Entries/perfSwitchControllerMapsDesc	Text	 [new]	Giảm bộ nhớ sử dụng bằng cách chỉ tải các bố cục tay cầm mà máy console đang dùng.
+Changelog Entries/perfSwitchMapSaveMemoryDesc	Text	 [new]	Sửa lỗi bộ nhớ sử dụng tăng lên mỗi lần bản đồ được lưu, nhất là khi chơi trong thế giới của người chơi khác.
+Changelog Entries/perfSwitchMemoryBlockSizesDesc	Text	 [new]	Giảm bộ nhớ sử dụng bằng cách dành bộ nhớ theo các khối nhỏ hơn.
+Changelog Entries/perfSwitchShaderMemoryDesc	Text	 [new]	Giảm bộ nhớ sử dụng bằng cách dành ít bộ nhớ hơn cho shader.
+Changelog Entries/perfTerrainUpdateCleanupDesc	Text	 [new]	Giảm nhẹ chi phí CPU khi cập nhật đồ họa địa hình xung quanh người chơi.
 Changelog Entries/petBedNameInconsistenciesDesc	Text	 [new]	Sửa lỗi tên giường thủ cũng không nhất quán.
+Changelog Entries/petDataBlockDesc	Text	 [new]	Skin và nhóm tài năng của thú cưng nay được định nghĩa trong PetDataBlocks, cho phép mod thêm thú cưng mới và skin mới cho thú cưng có sẵn.
+Changelog Entries/petTalentDataBlockDesc	Text	 [new]	Tài năng thú cưng nay được định nghĩa trong PetTalentDataBlocks, cho phép mod thêm tài năng thú cưng mới. Tài năng trên các thú cưng hiện có sẽ được chuyển đổi tự động.
+Changelog Entries/petTrainingDummyCombatFixDesc	Text	 [new]	Thú cưng nay ngừng tấn công Bù Nhìn Tập Luyện sau khi chủ của chúng rời khỏi trận chiến.
 Changelog Entries/pickupBlockedByEnvironmentDesc	Text	 [new]	Sửa lỗi nhất vật phẩm bị cản trở bởi môi trường.
 Changelog Entries/pickupStandingNextToWallFixDesc	Text	 [new]	Sửa lỗi nhặt vật phẩm khi dùng cuốc đứng cạnh tường.
 Changelog Entries/plantersAndPotsPaintableDesc	Text	 [new]	Các cháu trồng cây và chậu hoa giờ có thể sơn màu.
 Changelog Entries/playerInventoryServerSessionDesc	Text	 [new]	Sửa lỗi túi đồ người chơi khi tham gia phiên server.
+Changelog Entries/playstation4ProfanityFilterIssueDesc	Text	 [new]	Sửa lỗi bộ lọc ngôn từ gây sự cố khi chơi ngoại tuyến.
 Changelog Entries/playstationCartographyTableDesc	Text	 [new]	Sửa lỗi bản vẽ bản đồ trên PlayStation.
 Changelog Entries/playstationTwoClientsSameLocationDesc	Text	 [new]	Sửa lỗi hai người chơi trên PlayStation ở cùng vị trí.
+Changelog Entries/playstationWallTopDarknessDesc	Text	 [new]	Sửa lỗi phần đỉnh của các bức tường bị đen hoàn toàn.
 Changelog Entries/playstationsImproveCartographyTableDesc	Text	 [new]	Cải thiện bản vẽ bản đồ trên PlayStation.
 Changelog Entries/pooledModGraphicalObjectBankDesc	Text	 [new]	Cải thiện hiệu năng khi nhiều mod dùng chung đối tượng đồ họa.
 Changelog Entries/popupStaysIfOpenWhenBannedDesc	Text	 [new]	Cửa sổ thông báo giờ không đóng khi bị cấm.
@@ -621,6 +776,8 @@ Changelog Entries/pouchGamepadNavigationDesc	Text	 [new]	Cải thiện điều h
 Changelog Entries/predictionSwitchDisabledDesc	Text	 [new]	Sửa lỗi khi tắt chế độ dự đoán mạng.
 Changelog Entries/projectileLingeringDamageRemovedDesc	Text	 [new]	Loài bò sát thường còn lại của đàn bàn.
 Changelog Entries/proximityMaterializerHoeableDesc	Text	 [new]	Máy tạo vật thể gần đó giờ có thể được cuốc.
+Changelog Entries/puffLazyLoadingDesc	Text	 [new]	Thêm tính năng tải động một số hiệu ứng hạt để cải thiện hiệu năng bộ nhớ.
+Changelog Entries/pugTextPreviewSupportDesc	Text	 [new]	Đã thực hiện các thay đổi cần thiết khi chạy để thêm hỗ trợ xem trước PugText trong ModSDK.
 Changelog Entries/pvpPredictionDisabledDesc	Text	 [new]	Sửa lỗi khi tắt dự đoán ở chế độ PvP.
 Changelog Entries/pvpTeamsWrongColorDesc	Text	 [new]	Sửa lỗi màu của các đội PvP bị sai.
 Changelog Entries/raakarHomingProjectilesDespawnDesc	Text	 [new]	Đàn tứ bản của Raakar giờ biến mất sau một thời gian.
@@ -633,19 +790,31 @@ Changelog Entries/reduceCoolDownForPortalsAndWaypointsDesc	Text	 [new]	Giảm th
 Changelog Entries/reduceCostOfLegenaryMiningPickDesc	Text	 [new]	Giảm chi phí chế tạo của Soul Seeker.
 Changelog Entries/reduceMinionBaseDamageDesc	Text	 [new]	Cân bằng lại sát thương cơ bản của tay sai để khớp với bonus sát thương tay sai mới từ Cán Cưới.
 Changelog Entries/reduceSeaTentaclesDesc	Text	 [new]	Giảm số lượng Xúc Thạch có thể xuất hiện ở The Sunken Sea và sát thương chúng gây ra.
+Changelog Entries/relativeCoordinatesForCommandsDesc	Text	 [new]	Thêm hỗ trợ tọa độ tương đối trong lệnh. Dùng ~ để chỉ vị trí người chơi, kèm theo độ lệch tùy chọn. Ví dụ, nếu người chơi đứng ở vị trí 10,10 thì ~,~ nghĩa là 10,10 và ~5,~5 nghĩa là 15,15.
 Changelog Entries/removeBugBrainDesc	Text	 [new]	Loại bỏ nguyên nhân lõi liên quan đến Bug Brain.
+Changelog Entries/removeCattivaCandyBarkDesc	Text	 [new]	Cho Cattiva ăn kẹo thú cưng không còn kích hoạt hiệu ứng âm thanh sủa.
 Changelog Entries/removeConsoleLoadingDelayDesc	Text	 [new]	Bộ thời gian trễ khi nạp console.
 Changelog Entries/removeDoubleConditionPetCatDesc	Text	 [new]	Đã gỡ hiệu ứng "Gây Thiêu Đốt" bị lặp ở thú nuôi Đuôi Lửa.
 Changelog Entries/removeDuplicatedSpriteAssetsDesc	Text	 [new]	Loại bỏ các sprite trung lập.
+Changelog Entries/removeSceneImprinterFromCreativeDesc	Text	 [new]	Không còn có thể lấy Máy In Cảnh trong chế độ Sáng tạo.
 Changelog Entries/renamedFishingWorkbenchDesc	Text	 [new]	Đổi tên bản chế tạo câu cá.
 Changelog Entries/repaintTilesWithSameColorDesc	Text	 [new]	Tường và sàn không còn báo không thể sơn khi người chơi cố sơn bằng đúng màu của cây bút sơn đó.
+Changelog Entries/replaceRuntimeMaterialsDesc	Text	 [new]	Sửa lỗi vật liệu UGC không được thay bằng biến thể chạy trong game.
 Changelog Entries/requireLineOfSightForAffixPlacementDesc	Text	 [new]	Caveling Hư Không không còn tấn công xuyên qua bức tường.
+Changelog Entries/restoreContinuousAttackDamageDesc	Text	 [new]	Sửa lỗi bẫy gai, máy khoan và một số nguy hiểm khác không gây sát thương.
+Changelog Entries/restoreNetworkPayloadCapacityDesc	Text	 [new]	Đã hoàn tác giới hạn dữ liệu mạng được thêm trong bản cập nhật 1.3.0.3.
+Changelog Entries/reuseConditionBufferViewsDesc	Text	 [new]	Sửa lỗi bộ đệm điều kiện bị lấy nhiều lần cho cùng một thực thể khi tính lại điều kiện.
 Changelog Entries/rewordCrossplayMenuOptionDesc	Text	 [new]	Viết lại câu chữ trong tùy chọn crossplay trên menu.
 Changelog Entries/rightClickHotbarToCraftLegendaryStaffDesc	Text	 [new]	Nay có thể chế tạo Titan Breath bằng cách nhấp phải vào bất kỳ nguyên liệu nào trên thanh hành động.
 Changelog Entries/robotBossArenaLagSpikeDesc	Text	 [new]	Đã sửa lỗi giật lag khi vào đấu trường của S.A.H.A.B.A.R..
+Changelog Entries/rootsNoLongerDestroyMultiTileObjectsDesc	Text	 [new]	Rễ nay nhận diện chính xác toàn bộ khu vực mà các vật thể lớn đã đặt chiếm giữ, như rương lớn, và sẽ không còn mọc vào hoặc phá hủy chúng.
+Changelog Entries/safeModeSkipsSteamWorkshopModsDesc	Text	 [new]	Sửa lỗi các mod Steam Workshop vẫn được tải khi khởi động game với tùy chọn không dùng mod.
+Changelog Entries/salvagingBanchoArmorNoLongerGivesBrokenSushiDesc	Text	 [new]	Tái chế bộ giáp của Bancho không còn trả lại một món sushi hỏng.
 Changelog Entries/scarabWingsBalanceDesc	Text	 [new]	Cân bằng lại cạnh bờ hung.
 Changelog Entries/scrollNotWorkingHighFramerateDesc	Text	 [new]	Sửa lỗi cuộn chuột không hoạt động khi fps cao.
 Changelog Entries/selectContentBundleWithGamepadDesc	Text	 [new]	Cho phép chọn gói nội dung bằng gamepad.
+Changelog Entries/serializableModComponentDataDesc	Text	 [new]	Mod nay có thể lưu dữ liệu component và buffer của riêng chúng vào các bản lưu thế giới bằng cách triển khai interface IModSavedType mới.
+Changelog Entries/serverGuestModeOptionDesc	Text	 	Máy chủ chuyên dụng nay có thể bật hoặc tắt chế độ khách bằng đối số dòng lệnh hoặc tệp cấu hình máy chủ.
 Changelog Entries/serverUpdateTrackerToleranceDesc	Text	 [new]	Tăng sai số cho bộ kiểm tra cập nhật server.
 Changelog Entries/shadowMapNotUpdatingDesc	Text	 [new]	Đã sửa lỗi bóng không cập nhật đúng khi chất lượng ánh sáng được đặt thấp.
 Changelog Entries/shellsWobbleWhenHitDesc	Text	 [new]	Những vỏ ốc khổng lồ gặp trong một số cảnh thế giới nay lắc lư đúng khi bị đánh.
@@ -668,6 +837,7 @@ Changelog Entries/spawnMaxAmountMinionsChangelogDesc	Text	 [new]	Thêm khả nă
 Changelog Entries/spawningInPassageToFastDesc	Text	 [new]	Sửa lỗi sinh ra nhanh quá trọng lưới hành lang.
 Changelog Entries/specificControllablesDropAndTransferOnPlayerDeathDesc	Text	 [new]	Nếu người chơi chết khi đang ngồi trên thuyền, xe trượt hoặc xe go-kart, phương tiện đó sẽ rơi ra và chuyển vào túi đồ của người chơi.
 Changelog Entries/specificItemsIgnoreTransferOnPlayerDeathDesc	Text	 [new]	Thuyền, xe trượt và xe go-kart không còn chuyển sang ngôi mộ của người chơi khi chết.
+Changelog Entries/splitterMergeLogicDesc	Text	 [new]	Sửa lỗi Bộ Tách Băng Chuyền cho kết quả không nhất quán khi hai hoặc nhiều chồng vật phẩm cùng lúc đến bộ tách.
 Changelog Entries/stabilityWallBossDesc	Text	 [new]	Cải thiện tính ổn định của boss Vạn Tượng.
 Changelog Entries/startlightNautilusRPCDesc	Text	 [new]	Sửa lỗi RPC của Nautilus Sao sáng.
 Changelog Entries/steamOfflineWorldsDesc	Text	 [new]	Thêm khả năng chơi thế giới khi ngoài tuyến Steam.
@@ -680,13 +850,19 @@ Changelog Entries/switchSaveSlotCorruptionDesc	Text	 [new]	Sửa lỗi ở lưu 
 Changelog Entries/switchTextureResolutionChangeDesc	Text	 [new]	Thay đổi độ phân giải kết cấu trên Switch.
 Changelog Entries/tempJobInWorldSavesDesc	Text	 [new]	Sửa lỗi công việc tạm thời trong thất tinh lưu thế giới.
 Changelog Entries/textLocalizationFixesDesc	Text	 [new]	Sửa lỗi văn bản và bản dịch.
+Changelog Entries/thaiIncorrectRenderingDesc	Text	 [new]	Sửa lỗi văn bản tiếng Thái hiển thị sai.
+Changelog Entries/thinGlassWallPlacementDesc	Text	 [new]	Tường Kính Mỏng nay có thể đặt cạnh các bức tường khác mà không bị chặn việc đặt.
 Changelog Entries/threeNewPotionsDesc	Text	 [new]	Thêm 3 loại thuốc mới.
 Changelog Entries/tileDamageNoScaleWithExplosiveDamageDesc	Text	 [new]	Sát thương lên ô đất không còn tỷ lệ với sát thương vụ nổ.
+Changelog Entries/titanBreathSecondaryAimDesc	Text	 [new]	Hơi Thở Titan nay phát hoạt ảnh ngắm khi đang nạp đòn tấn công phụ.
 Changelog Entries/titanShrineGuidanceExplanationDesc	Text	 [new]	Thêm giải thích hướng dẫn cho Đền thờ Titan.
 Changelog Entries/titanShrineThroughContentBundleDesc	Text	 [new]	Cho phép thêm Đèn thờ Titan thông qua gói nội dung.
 Changelog Entries/titansBreathHoverTextFixDesc	Text	 [new]	Sửa lỗi văn bản chỉ định của vũ khí Titan Breath.
 Changelog Entries/toggleLockInventoryManagementCrashDesc	Text	 [new]	Sửa lỗi crash khi bật tắt khóa quản lý túi đó.
 Changelog Entries/toggleLockInventoryManagementUnresponsiveDesc	Text	 [new]	Sửa lỗi bắt tắt khóa quản lý túi đồ không phản hồi.
+Changelog Entries/toggleModsInModListDesc	Text	 [new]	Mod nay có thể được bật hoặc tắt từ menu danh sách mod trong game. Thay đổi có hiệu lực sau khi khởi động lại game, và các mod mà mod khác đang bật phụ thuộc vào thì không thể tắt.
+Changelog Entries/torchPlacementNearWallsDesc	Text	 [new]	Đuốc nay có thể đặt lên tường khi người chơi đứng gần chúng.
+Changelog Entries/trainingDummyAncientWiresPickupFixDesc	Text	 [new]	Sửa lỗi Bù Nhìn Tập Luyện đặt trên Dây Cổ không thể nhặt lên bằng xẻng.
 Changelog Entries/twoNewExcavationMaterialsDesc	Text	 [new]	Thêm 2 vật liệu mới ở Khu khai quật.
 Changelog Entries/uniqueAmberBoulderSceneDesc	Text	 [new]	Thêm khung cảnh đặc biệt cho Hòn Hồ phác.
 Changelog Entries/unity2022362upgradeDesc	Text	 [new]	Cập nhật Unity lên phiên bản 2022.3.62.
@@ -712,6 +888,7 @@ Changelog Entries/updatedUIButtonDescriptionColorsDesc	Text	 [new]	Đã cập nh
 Changelog Entries/urschleimCrashFixDesc	Text	 [new]	Sửa lỗi crash liên quan đến Schlein.
 Changelog Entries/vehicleTurnAxisIssueDesc	Text	 [new]	Phương tiện giờ quay đều nhau với bàn phím và tay cầm.
 Changelog Entries/vehicleTurnBindingDesc	Text	 [new]	Thêm các tùy chọn phím tắt để lái và phanh phương tiện.
+Changelog Entries/voidArmorExplosionAfterDeathDesc	Text	 [new]	Sửa lỗi bộ hiệu ứng giáp Void-Fused có thể kích hoạt một vụ nổ sau khi người chơi hồi sinh, dù vụ nổ đáng lẽ đã bị hủy khi người chơi chết.
 Changelog Entries/voidHydraForceChestSpawnDesc	Text	 [new]	Hydra Void giờ luôn tạo ra rương.
 Changelog Entries/wallBossMultipleSummoningIdolsDesc	Text	 [new]	Boss Vạn Tường giờ hỗ trợ nhiều tướng triệu hồi.
 Changelog Entries/wallBossSummonScansAllMarkersDesc	Text	 [new]	Boss Vạn Tượng quét tất cả các điểm đánh dấu khi triệu hồi.
@@ -720,6 +897,7 @@ Changelog Entries/wallsPlacedOnProximitySensorsDesc	Text	 [new]	Cho phép đặt
 Changelog Entries/weaknessDetectionReducedDesc	Text	 [new]	Đã giảm tỉ lệ chí mạng của tài năng "Phát Hiện Điểm Yếu" thuộc cây tầm xa xuống còn 50%.
 Changelog Entries/weaponSecondaryScalesWithSkillsDesc	Text	 [new]	Vũ khí phụ giờ tăng sức mạnh theo kỹ năng.
 Changelog Entries/weaponSpriteConsistencyDesc	Text	 [new]	Đồng bộ hình ảnh của các loại vũ khí.
+Changelog Entries/windowOptionsOnEpicDesc	Text	 [new]	Sửa lỗi các tùy chọn chế độ cửa sổ không hiển thị trong cài đặt.
 Changelog Entries/windupAimDesc	Text	 [new]	Một số hành động phụ của vũ khí tầm xa nay dùng tư thế ngắm.
 Changelog Entries/xboxCreativeNotShowingDesc	Text	 [new]	Sửa lỗi danh mục sáng tạo không hiển thị trên Xbox.
 Changelog Entries/xboxSeriesCrystalBiomeShaderDesc	Text	 [new]	Sửa lỗi shader của lòng đĩa pha lê trên Xbox Series.
@@ -920,6 +1098,8 @@ Conditions/FishStartsCloserToBeReeledIn	Text	 	Cá bắt đầu gần hơn {0}% 
 Conditions/GainArmorAtLowHealth	Text	 	{0}% giáp khí màu thấp
 Conditions/GainAttackSpeedBoostAfterDodge	Text	 	{0}% tốc độ tấn công cận chiến và đánh xa trong thời gian ngắn sau khi né đòn
 Conditions/GainAttackSpeedFromMissingHealth	Text	 	Tốc độ tấn công tăng 0.2% cho mỗi phần trăm máu đã mất
+Conditions/GainCookingLevelAsArmor	Text	 [new]	{0} giáp mỗi cấp kỹ năng Nấu ăn
+Conditions/GainCookingLevelAsArmorPercentage	Text	 [new]	{0}% giáp mỗi cấp kỹ năng Nấu ăn
 Conditions/GainCriticalHitChanceFromStandingStill	Text	 	{0}% cơ hội chí mạng sau khi đứng yên trong thời gian ngắn
 Conditions/GainDamageIncreaseAfterMining	Text	 	{0}% sát thương trong thời gian ngắn sau khi đào tường
 Conditions/GainDamageIncreaseAtLowHealth	Text	 	{0}% sát thương khi máu thấp
@@ -979,6 +1159,7 @@ Conditions/IncreaseLegendaryMiningPickAoeOnHit	Text	 [new]	Đòn trúng nạp n�
 Conditions/IncreaseManaCostAndMagicDamagePercentage	Text	 [new]	Tăng phi mana và sát thương phép theo phần trăm
 Conditions/IncreaseManaCostAndMagicDamagePercentagePerSecond	Text	 [new]	Tăng phí mana và sát thương phép mỗi giây
 Conditions/IncreaseSequenceExplosionTotalMaxExplosionsOnHit	Text	 [new]	Tăng số vụ nổ tối đa trong chuỗi khi đánh trúng
+Conditions/IncreasedAllDamagePercentageWhileAdjacentToWater	Text	 [new]	{0}% sát thương khi đứng cạnh nước
 Conditions/IncreasedAppliedStunDuration	Text	 	{0}% thời gian choàng gây ra
 Conditions/IncreasedArmorPercentageWhileAdjacentToWater	Text	 	{0}% giáp khí ở cạnh nước
 Conditions/IncreasedBoatSpeed	Text	 	{0}% tốc độ thuyền
@@ -1214,6 +1395,10 @@ ContentBundles/AbioticFactor	Text	 [new]	Abiotic Factor
 ContentBundles/AbioticFactorDesc	Text	 [new]	Cho phép nội dung Abiotic Factor xuất hiện trong thế giới của bạn.
 ContentBundles/BiomeStatues	Text	 [new]	Tượng các long địa
 ContentBundles/BiomeStatuesDesc	Text	 [new]	Thêm các tượng đại diện cho những khu vực vào thế giới.
+ContentBundles/DaveTheDiver	Text	 [new]	Hợp tác Dave the Diver
+ContentBundles/DaveTheDiverDesc	Text	 [new]	"Một nhà hàng hải sản đã chìm qua một ""hố xanh"" và rơi xuống lòng đất biển!
+
+Thêm gói này có thể ghi đè lên một khu vực đã khám phá trong Biển chìm."
 ContentBundles/GiantCicadaBossDungeon	Text	 [new]	Hầm ngục Ve sầu khổng lồ
 ContentBundles/GiantCicadaBossDungeonDesc	Text	 [new]	Thêm hầm ngục của Ve sầu khổng lồ vào thế giới.
 ContentBundles/GuaranteedOases	Text	 [new]	Đảm bảo Oasis
@@ -2258,6 +2443,9 @@ Error/InvalidAccess	Text	 	Truy cập không hợp lệ
 Error/InvalidRpc	Text	 	Thông điệp mạng không hợp lệ
 Error/MaxConnectionAttempts	Text	 	Kết nối thất bại sau qua nhiều lần thử
 Error/MaxSessionTimeReached	Text	 	Đã đạt thời gian phiên tối đa.
+Error/ModAlreadyLoadedFromSource	Text	 [new]	Mod này đã được tải từ {0}. Bản sao này không được tải.
+Error/ModDataMismatch	Text	 [new]	Một số dữ liệu mod đã lưu không thể tải. Tiếp tục sẽ xóa vĩnh viễn dữ liệu đó. Không thể hoàn tác. Vẫn tiếp tục?
+Error/ModVersionTooHigh	Text	 [new]	Thế giới này có dữ liệu đã lưu từ phiên bản mới hơn của một mod so với bản đang cài.{0} Hãy cập nhật mod trước khi tải thế giới này.
 Error/MultiplayerDisabledDueToError	Text	 [new]	Chế độ nhiều người chơi đã bị tắt do lỗi
 Error/MultiplayerNonSteamNotAvailable	Text	 	Không hỗ trợ chơi mạng với người chơi ngoài Steam.
 Error/MultiplayerNotAvailable	Text	 	Chơi mạng không khả dụng.
@@ -3295,6 +3483,7 @@ ItemCategory/Environment_Block	Text	As in a piece of block used for building a w
 ItemCategory/Environment_CityBiome	Text	 	Quận xã thành phố
 ItemCategory/Environment_ClayBiome	Text	 	Quần xã đất sét
 ItemCategory/Environment_CrystalBiome	Text	 	Quân xa pha lê
+ItemCategory/Environment_DaveTheDiverBiome	Text	 [new]	Dave the Diver
 ItemCategory/Environment_DesertBiome	Text	 	Quan xá sa mạc
 ItemCategory/Environment_DirtBiome	Text	 	Quân xa đất
 ItemCategory/Environment_ExcavationBiome	Text	 [new]	Sinh cảnh Đạo
@@ -3579,6 +3768,8 @@ Items/ArcheologyPants	Text	 	Quân Nhà Thám Hiểm
 Items/ArcheologyPantsDesc	Text	 	Một chiếc quần tốt được làm để đi quãng đường dài và lên qua những cái bẫy cổ xưa.
 Items/ArcheologyShirt	Text	 	Ao Khoác Nhà Thám Hiểm
 Items/ArcheologyShirtDesc	Text	 	Một chiếc áo khoác đã gần như quả âm để mặc khi phiêu lưu, nhưng trong ngẫu lãm!
+Items/AreaSnapshotCameraTool	Text	 [new]	Máy In Cảnh
+Items/AreaSnapshotCameraToolDesc	Text	 [new]	Dùng để chụp lại các cảnh.
 Items/AssassinBreastArmor	Text	 	Ao Choang Sát Thủ
 Items/AssassinBreastArmorDesc	Text	 	Mảnh vải nhiều lớp này được dệt chặt để giữ cơ thể mát mẻ và bảo vệ khỏi cát thô ráp.
 Items/AssassinHelm	Text	 	Mụ Trùm Sát Thủ
@@ -3637,6 +3828,12 @@ Items/BaitOnAPole	Text	 	Cột Mới
 Items/BaitOnAPoleDesc	Text	 	Đúng nghĩa đen là một cột pha lê với mỗi gần trên đỉnh. Đặt nó xuống vùng nước của The Sunken Sea sẽ khiến nơi kinh hoàng thực sự dưới đáy sâu nhận ra sự hiện diện của bạn nếu đủ gần.
 Items/BalloonSpore	Text	 	Báo Tử Bong Bóng
 Items/BalloonSporeDesc	Text	 	Một bào tử khổng lồ bong xốp. Không độc nhưng cũng chẳng may hữu dụng.
+Items/BanchoBreastArmor	Text	 [new]	Áo Choàng của Bancho
+Items/BanchoBreastArmorDesc	Text	 [new]	Một phần đồng phục nhân viên ở "Bancho Sushi". Rất hợp để cắt sushi.
+Items/BanchoHelm	Text	 [new]	Khăn Bandana của Bancho
+Items/BanchoHelmDesc	Text	 [new]	Một phần đồng phục nhân viên ở "Bancho Sushi". Bạn tìm thấy cặp kính râm tròn này ở đâu vậy?
+Items/BanchoPants	Text	 [new]	Quần của Bancho
+Items/BanchoPantsDesc	Text	 [new]	Một phần đồng phục nhân viên ở "Bancho Sushi". Rất hợp để chạy qua chạy lại giữa các khách hàng.
 Items/BandanaHelm	Text	 [new]	Bandana
 Items/BandanaHelmDesc	Text	 [new]	Một chiếc bandana thoáng mát. Có thể nhuộm màu để hợp gu.
 Items/Banner	Text	 [new]	Cờ hiệu
@@ -4070,6 +4267,9 @@ Items/ClayWormTrophy	Text	 	Tướng Clay Burrower
 Items/ClayWormTrophyDesc	Text	 	Mô hình sống động như thật của một Clay Burrower.
 Items/ClotRing	Text	 	Nhân Cục Máu
 Items/ClotRingDesc	Text	 	Chiếc nhẫn đỏ màu bám chặt vào ngón tay bạn.
+Items/CobraMerchant	Text	 [new]	Cobra
+Items/CobraMerchantIdol	Text	 [new]	Gói Oxy
+Items/CobraMerchantIdolDesc	Text	 [new]	Một bộ sưu tập bình oxy tiện dụng. Đặt nó trong một căn phòng có thể ở được và một kẻ buôn bán mờ ám có thể chuyển đến.
 Items/Cocoon	Text	 	Ken
 Items/CocoonTrophy	Text	 	Tướng Ken
 Items/CocoonTrophyDesc	Text	 	Mô hình sống động như thật của một cái kén.
@@ -4912,6 +5112,8 @@ Items/GreenFireFlyDesc	Text	 	Loại bộ bay này luôn xuất hiện thành đ
 Items/GreenKelp	Text	 	Tạo Bệ Xanh
 Items/GreenKelpDesc	Text	 	Một cụm thực vật biển màu xanh.
 Items/GreenLargeDesertDestructible	Text	 	Bình Hoa Ốc Đảo Lớn
+Items/GreenTea	Text	 [new]	Trà Xanh
+Items/GreenTeaDesc	Text	 [new]	Hỗn hợp êm dịu của nước ấm và lá trà xanh.
 Items/GreeneryPod	Text	 	Quạ Xanh Lá
 Items/GreenhornPico	Text	 	Pico non xanh
 Items/GreenhornPicoDesc	Text	 	Sinh vật nhỏ màu xanh này hoàn toàn trong suốt, không thấy nào. Nó có vẻ chẳng phiền khi bị cấm lên.
@@ -5016,6 +5218,8 @@ Items/HandMortar	Text	 	Cối Cẩm Tây
 Items/HandMortarDesc	Text	 	Những vấn đề không giải quyết được thì thường có thể nổ tung chúng đi.
 Items/HardThorn	Text	 	Gái Cung
 Items/HardThornDesc	Text	 	Một cái gai gỗ chắc chắn có thể đâm nhanh vào ngón tay bắt cán.
+Items/HarpoonGun	Text	 [new]	Súng Lao Móc
+Items/HarpoonGunDesc	Text	 [new]	Súng Lao Móc của Cobra. Nó đã cũ nhưng được bảo dưỡng tốt và trông vẫn dùng được.
 Items/HealingPotion	Text	 	Thuộc Hội Mậu
 Items/HealingPotionDesc	Text	 	Một loại thuốc tiến bộ đường hồi máu tức thì. Lại còn ngon nữa.
 Items/HeartBerry	Text	 	Quả Mộng Tím
@@ -5975,6 +6179,12 @@ Items/PetCatEgg	Text	 	Trung Tộ Mộ
 Items/PetCatEggCracked	Text	 	Trung Tộ Mỏ Nút Vỗ
 Items/PetCatEggCrackedDesc	Text	 	Một quả trứng bí ẩn, đuôi xoắn sắp nở.
 Items/PetCatEggDesc	Text	 	Một quả trứng bí ẩn, đuôi xoắn dường như phản ứng với sự hiện diện của bạn. Liệu có cách nào để nó nó không?
+Items/PetDave	Text	 [new]	Dave the Diver
+Items/PetDaveDesc	Text	 [new]	Một thợ lặn đáng tin cậy, sẵn sàng lao vào hành động. Cobra đã cho anh ấy làm thuê để giúp bạn.
+Items/PetDaveEgg	Text	 [new]	Trứng Cao Su
+Items/PetDaveEggCracked	Text	 [new]	Trứng Cao Su Nứt Vỡ
+Items/PetDaveEggCrackedDesc	Text	 [new]	Một quả trứng tròn trịa màu xanh đậm sắp nở.
+Items/PetDaveEggDesc	Text	 [new]	Một quả trứng tròn trịa màu xanh đậm có vẻ phản ứng với sự hiện diện của bạn. Có cách nào để ấp nở nó không?
 Items/PetDog	Text	Try to find a word mix with dog/breeds + anything related to subterran. cave. den or similar when doing translations.	Subterrier
 Items/PetDogDesc	Text	 	Một người bạn đồng hành bốn chân luôn sẵn sàng trừng trị kẻ thù của bạn, liêm chán không ngừng và nói chung chỉ là một người bạn tốt.
 Items/PetDogEgg	Text	 	Trung Trung Thành
@@ -6011,6 +6221,12 @@ Items/PetMeleeCatEgg	Text	 [new]	Trứng Lười
 Items/PetMeleeCatEggCracked	Text	 [new]	Trứng Lười Nứt Vỡ
 Items/PetMeleeCatEggCrackedDesc	Text	 [new]	Một quả trứng râu ria bí ẩn sắp nở.
 Items/PetMeleeCatEggDesc	Text	 [new]	Một quả trứng râu ria bí ẩn dường như phản ứng với sự hiện diện của bạn. Có cách nào ấp nó nở không?
+Items/PetMomo	Text	 [new]	Momo
+Items/PetMomoDesc	Text	 [new]	Chú mèo trông hiền lành này có rất nhiều năng lượng cần giải phóng sau cả ngày nằm lười trên quầy.
+Items/PetMomoEgg	Text	 [new]	Trứng Lười Biếng
+Items/PetMomoEggCracked	Text	 [new]	Trứng Lười Biếng Nứt Vỡ
+Items/PetMomoEggCrackedDesc	Text	 [new]	Một quả trứng trắng đen xù lông sắp nở.
+Items/PetMomoEggDesc	Text	 [new]	Một quả trứng trắng đen xù lông có vẻ phản ứng với sự hiện diện của bạn. Có cách nào để ấp nở nó không?
 Items/PetMoth	Text	 	Pheromoth
 Items/PetMothDesc	Text	 	Một người bạn đồng hành thân thiện đến từ vùng đất mọc mèo. Đôi cánh mượt mà của nó không hợp để chiến đấu nhưng nó sẽ hỗ trợ bạn từ khoảng cách an toàn.
 Items/PetMothEgg	Text	 	Trung Long Tổ
@@ -6335,6 +6551,8 @@ Items/RitualDagger	Text	 	Đảo Gâm Hiền Tề
 Items/RitualDaggerDesc	Text	 	Con dao găm khác thường này làm từ một mảnh đá quý lớn. Trên cạn có những đốm đỏ sẫm.
 Items/RitualGoblet	Text	 	Lý Hiển Tế
 Items/RitualGobletDesc	Text	 	Một chiếc ly có làm từ đá và đá quý. Bên trong phủ những lớp cán đỏ sẫm.
+Items/RoastedSharkHead	Text	 [new]	Đầu Cá Mập Nướng Nguyên Cái
+Items/RoastedSharkHeadDesc	Text	 [new]	Đầu của một con cá mập rạn trắng được chiên ngập dầu nguyên cái.
 Items/RobotArm	Text	 	Cánh Tây Robot
 Items/RobotArmDebris	Text	 [new]	Mảnh cánh tay robot
 Items/RobotArmDebrisDesc	Text	 [new]	Mảnh vú cánh tay robot hồng. Rất có ích cho việc chế tạo.
@@ -6858,6 +7076,16 @@ Items/SurfaceCoral3Large	Text	 	San Hô Địa Lớn
 Items/SurfaceCoral3LargeDesc	Text	 	Một san hô lớn phát triển vành rộng trên mặt nước, tạo thành hòn đảo an toàn cho các sinh vật nhỏ.
 Items/SurfaceCoral3Small	Text	 	San Hồ Đĩa
 Items/SurfaceCoral3SmallDesc	Text	 	Một san hô nhỏ phát triển vành rộng trên mặt nước, tạo thành hòn đảo an toàn cho các sinh vật nhỏ.
+Items/SushiBarLamp	Text	 [new]	Đèn Quầy Bar
+Items/SushiBarLampDesc	Text	 [new]	Một nguồn sáng bằng gỗ để làm sáng một buổi tối muộn.
+Items/SushiBarPainting	Text	 [new]	Ảnh Thuyền
+Items/SushiBarPaintingDesc	Text	 [new]	Một bức ảnh đóng khung của một chiếc thuyền lặn có ghi "Nodens 68".
+Items/SushiBarSign	Text	 [new]	Biển Sushi
+Items/SushiBarSignDesc	Text	 [new]	Một tấm biển sáng quảng cáo hải sản.
+Items/SushiBarStool	Text	 [new]	Ghế Quầy Bar
+Items/SushiBarStoolDesc	Text	 [new]	Ghế da mềm trên khung kim loại. Thiết thực và thoải mái.
+Items/SushiBarTable	Text	 [new]	Bàn Quầy Bar
+Items/SushiBarTableDesc	Text	 [new]	Một chiếc bàn gỗ đánh bóng để đựng đồ ăn và thức uống. Thoang thoảng mùi trà và sushi.
 Items/SuspendedButterfly	Text	 	Bướm Ngừng Đông
 Items/SuspendedButterflyDesc	Text	 	Một con bướm mong manh đã bị phá lễ hoàn toàn ăn mòn.
 Items/SwampMageBreastArmor	Text	 [new]	Giáp ngục Pháp sư Đàm lấy
@@ -7553,6 +7781,7 @@ Menu/CharacterStuck	Text	Option in gameplay settings allowing player to kill the
 Menu/CharacterType	Text	 	Loài nhân vật
 Menu/ClassicWorldFormat	Text	Declares that the world is created with the old world generation tool. {0} will be replaced with NormalMode. hardMode. CreativeMode etc.	{0} - Thế giới cổ điển
 Menu/ColorOutput	Text	 	Xuất mẫu
+Menu/ConfirmLoadMissingMods	Text	 [new]	Thế giới này chứa dữ liệu đã lưu từ các mod bị thiếu hoặc không xác định.{0} Tải thế giới này sẽ xóa vĩnh viễn mọi dữ liệu mod không khả dụng. Không thể hoàn tác. Vẫn tiếp tục?
 Menu/ConfirmStartWithoutNewContent	Text	 [new]	Bạn có gói nội dung mới chưa được tải xuống. Vẫn khởi động thế giới không có nội dung mới?
 Menu/ConnectText	Text	 [new]	Kết nối
 Menu/ConnectedPlayers	Text	 	Người chơi đang kết nối:
@@ -7644,7 +7873,11 @@ Menu/ModListHeader	Text	 [new]	Các mod đang hoạt động theo thứ tự n�
 Menu/ModMenuButtonModsLoaded	Text	 	Mod ({0} đã tải)
 Menu/ModMenuButtonModsLoadedPendingChanges	Text	* indicates extra information which will be shown elsewhere (see Mod/PendingChanges)	Mod ({0} đã tải)*
 Menu/ModMenuButtonModsLoadedPendingChangesWithFailed	Text	 [new]	Mod ({0} đã nạp, {1} lỗi)*
+Menu/ModMenuButtonModsLoadedPendingChangesWithFailedAndUnloaded	Text	 [new]	Mod ({0} đã tải, {1} lỗi, {2} chưa tải)*
+Menu/ModMenuButtonModsLoadedPendingChangesWithUnloaded	Text	 [new]	Mod ({0} đã tải, {1} chưa tải)*
 Menu/ModMenuButtonModsLoadedWithFailed	Text	 [new]	Mod ({0} đã nạp, {1} lỗi)
+Menu/ModMenuButtonModsLoadedWithFailedAndUnloaded	Text	 [new]	Mod ({0} đã tải, {1} lỗi, {2} chưa tải)
+Menu/ModMenuButtonModsLoadedWithUnloaded	Text	 [new]	Mod ({0} đã tải, {1} chưa tải)
 Menu/ModMenuPopUp	Text	 	Mod do các thành viên cộng đồng phát triển. Chúng mở ra nhiều khả năng chơi mới, nhưng cũng có thể gây ra sự cố không lường trước. Hãy cân nhắc khi dùng mod!
 Menu/ModMissingClientDialogue	Text	 	Thiếu mod bắt buộc {0}. Bạn có muốn cài đặt không (cần khởi động lại)?
 Menu/ModMissingServerDialogue	Text	 	Máy chủ thiếu mod bắt buộc {0}. Bạn có muốn tắt nó không (cần khởi động lại)?
@@ -7669,8 +7902,12 @@ Menu/Mods	Text	 	Mod
 Menu/ModsAddedWithEnhancedAccess	Text	 	"""Lưu ý: mod 'Quyền Truy Cập Cao' có thể truy cập tài nguyên ngoài game như tệp người dùng và internet. Đề án toán, chỉ cài mod từ nguồn uy tín.
 Mod có Quyền Truy Cập Cao:
 {0}"""
+Menu/ModsFailedToLoadWarning	Text	 [new]	"Các mod sau không thể tải:
+
+{0}"
 Menu/ModsLoaded	Text	 	Đã tải {0} mod
 Menu/MoreInfo	Text	 	Thêm thông tin
+Menu/MoreModsFailedToLoad	Text	 [new]	{0} mod khác không thể tải. Xem Player.log để biết chi tiết.
 Menu/NewContentAvailableTooltip	Text	 [new]	Có gói nội dung mới sẵn sàng tải xuống
 Menu/NewWorld	Text	Button/prompt to create a new world	Thế giới mới
 Menu/NoAdminsOnline	Text	 	Không có quản trị viên nào trực tuyến.
@@ -7929,6 +8166,7 @@ PetTalents/MeleeAttackSpeedBuff	Text	 	Tăng tốc độ đánh cận chiến
 PetTalents/MeleeAttackSpeedMelee	Text	 	Tốc độ đánh cận chiến
 PetTalents/MeleeDamageBuff	Text	 	Tăng sát thương cận chiến
 PetTalents/MeleeDamageMelee	Text	 	Sát thương cận chiến
+PetTalents/MeleeDamageRange	Text	 [new]	Phồng Lên
 PetTalents/MinionAttackSpeedBuff	Text	 [new]	Tăng tốc độ đánh của lính
 PetTalents/MinionBossDamageBuff	Text	 [new]	Tăng sát thương của lính khi đánh boss
 PetTalents/MinionCountBuff	Text	 [new]	Tăng số lượng lính
@@ -8454,6 +8692,8 @@ anyRareEdibleObject	Text	Shown on items as a requirement for the material used i
 anySandObject	Text	 	Khối cát bất kỳ
 areYouSure	Text	 	Hardcore!? Bạn chắc chữ?
 areaDamage	Text	 [new]	{0} trong {1} giây
+areaSnapshotPermissionDenied	Text	 [new]	Chỉ chủ phòng hoặc quản trị viên mới có thể dùng Công cụ Chụp Khu Vực.
+areaSnapshotSaved	Text	 [new]	Đã lưu ảnh chụp khu vực.
 audioOptions	Text	 	Cài đặt âm thanh
 back	Text	 	Quay lại
 backToTitle	Text	 	Thoát về màn hình chính

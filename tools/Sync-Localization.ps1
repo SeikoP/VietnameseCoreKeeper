@@ -46,7 +46,8 @@ $gameRecords = Read-LocalizationRecords -Path $game
 $gameData = $gameRecords | Select-Object -Skip 1
 
 $newKeys = @($gameData | Where-Object { -not $repoData.ContainsKey($_.Key) -and -not $allow.ContainsKey($_.Key) })
-$removed = @($repoData.Keys | Where-Object { $allow.ContainsKey($_) -eq $false -and -not (@($gameData.Key) -contains $_) } | Sort-Object)
+$gameKeys = [System.Collections.Generic.HashSet[string]]::new([string[]]@($gameData.Key))
+$removed = @($repoData.Keys | Where-Object { -not $allow.ContainsKey($_) -and -not $gameKeys.Contains($_) } | Sort-Object)
 $allowlistedPresent = @($gameData | Where-Object { $allow.ContainsKey($_.Key) -and -not $repoData.ContainsKey($_.Key) })
 
 $newWithEnglish = @($newKeys | Where-Object { $english.ContainsKey($_.Key) })
@@ -113,16 +114,17 @@ if ($newKeys.Count -eq 0) {
 }
 
 # Emit in game order. Existing rows are re-used byte-for-byte, including their
-# original terminator, so only the inserted lines show up in the diff.
+# original terminator, so only the inserted lines show up in the diff. Raw keeps a
+# trailing CR but not the LF the reader split on, so the LF is put back here.
 $crlf = @($repoData.Values | Where-Object { $_.Term -eq "`r`n" }).Count
 $lf = @($repoData.Values | Where-Object { $_.Term -eq "`n" }).Count
 $newTerm = if ($crlf -ge $lf) { "`r`n" } else { "`n" }
 
 $builder = [System.Text.StringBuilder]::new()
-[void]$builder.Append($repoRecords[0].Raw)
+[void]$builder.Append($repoRecords[0].Raw + "`n")
 $added = 0
 foreach ($g in $gameData) {
-    if ($repoData.ContainsKey($g.Key)) { [void]$builder.Append($repoData[$g.Key].Raw); continue }
+    if ($repoData.ContainsKey($g.Key)) { [void]$builder.Append($repoData[$g.Key].Raw + "`n"); continue }
     if ($allow.ContainsKey($g.Key)) { continue }
     [void]$builder.Append($g.Key + "`t" + $g.Type + "`t" + $g.Desc + "`t" + $newTerm)
     $added++
