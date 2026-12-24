@@ -29,8 +29,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $scriptDir = if ($ScriptsPath) { $ScriptsPath } else { Join-Path $root 'Scripts' }
 
-$managed = Join-Path $GameDir 'CoreKeeper_Data\Managed'
-if (-not (Test-Path -LiteralPath $managed)) { $managed = Join-Path $GameDir 'Managed' }
+# Join-Path throws when the drive does not exist (GitHub runners have no E:).
+$managed = [IO.Path]::Combine($GameDir, 'CoreKeeper_Data\Managed')
+if (-not (Test-Path -LiteralPath $managed)) { $managed = [IO.Path]::Combine($GameDir, 'Managed') }
 
 function Fail([string]$message) {
     Write-Error "Compile gate: $message"
