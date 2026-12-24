@@ -1,13 +1,14 @@
-name: Update mod.io game version
+name: Update mod.io page
 
-# Changes the "Game Version" tag and the version written on the mod.io page.
-# It uploads no file. Manual only.
+# Publishes the page text in modio/ and, if given, the "Game Version" tag.
+# It uploads no mod file. Manual only.
 on:
   workflow_dispatch:
     inputs:
       game_version:
-        description: Game version, such as 1.3.1
-        required: true
+        description: New "Game Version" tag, such as 1.3.1 (empty keeps the tag)
+        required: false
+        default: ''
 
 concurrency:
   group: modio-publish
@@ -28,7 +29,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Update the tag and the page text
+      - name: Update the page text
+        shell: pwsh
+        run: .\tools\Update-ModIoPage.ps1
+
+      - name: Update the tag
+        if: inputs.game_version != ''
         shell: pwsh
         env:
           GAME_VERSION: ${{ inputs.game_version }}

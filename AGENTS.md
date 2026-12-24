@@ -116,7 +116,8 @@ Bước thủ công bên dưới chỉ dùng khi publish tay.
 
 5. Sau upload, xác nhận file mod.io có version đúng, `virus_status=1` và
    `virus_positive=0`.
-6. Description là metadata riêng, không nằm trong ZIP. Nếu cần sửa nội dung
+6. Mô tả trang mod.io nằm ở `modio/`. Sửa file rồi chạy workflow
+   `update-modio-page.yml`. Description là metadata riêng, không nằm trong ZIP. Nếu cần sửa nội dung
    trang mod.io, cập nhật metadata qua endpoint edit mod hoặc giao diện web;
    upload modfile không tự thay đổi Description, Discussion hay Dependencies.
 7. Reload game sau khi mod.io tải bản mới. Xác nhận log có `Loading extra
