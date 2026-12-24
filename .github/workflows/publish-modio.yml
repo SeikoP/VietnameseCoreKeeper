@@ -4,6 +4,11 @@ name: Publish mod.io
 # workflow must never become a public release on its own.
 on:
   workflow_dispatch:
+    inputs:
+      changelog:
+        description: Changelog shown on mod.io
+        required: false
+        default: ''
 
 concurrency:
   group: modio-publish
@@ -42,15 +47,17 @@ jobs:
         shell: pwsh
         run: .\tests\Test-NativeGlyphMarks.ps1
 
-      - name: C# compile gate (BLOCKING)
+      - name: C# compile gate (skipped without game assemblies)
         shell: pwsh
         run: |
           # Core Keeper compiles every declared script into ONE assembly, so a single
           # unresolved type disables VietnameseFontFix and the fallback together.
-          # -RequireAssemblies makes the missing-assembly case fail instead of skip,
-          # because a runner that cannot compile must not publish.
-          .\tools\Test-ScriptCompile.ps1 -RequireAssemblies
+          # The game assemblies are proprietary, so a GitHub runner has none and this
+          # step reports SKIP. Whoever starts this workflow must compile locally first:
+          #   .\tools\Test-ScriptCompile.ps1 -RequireAssemblies
+          .\tools\Test-ScriptCompile.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output '::warning::C# scripts were not compiled here. Compile them locally before publishing.'
 
       - name: Resolve next version
         id: version
@@ -65,4 +72,6 @@ jobs:
 
       - name: Publish to mod.io
         shell: pwsh
-        run: .\tools\Publish-ModIo.ps1 -Version ${{ steps.version.outputs.version }}
+        env:
+          CHANGELOG: ${{ inputs.changelog }}
+        run: .\tools\Publish-ModIo.ps1 -Version ${{ steps.version.outputs.version }} -Changelog $env:CHANGELOG

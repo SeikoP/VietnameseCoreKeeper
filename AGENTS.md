@@ -87,9 +87,12 @@ Ngoài test có sẵn, phải kiểm tra bằng `Import-Csv -Delimiter ([char]9)
 
 ## Đóng gói và publish mod.io
 
-CI (`publish-modio.yml`) tự đóng gói và publish lên mod.io khi main thay đổi
-`Localization/Localization.csv`, `Scripts/VietnameseFontFix.cs`, `ModManifest.json`
-hoặc chính workflow. Bước thủ công bên dưới chỉ dùng khi publish tay.
+Workflow `publish-modio.yml` chỉ chạy khi được bấm tay
+(`gh workflow run publish-modio.yml --ref main -f changelog='<mô tả>'`). Máy GitHub
+không có file của game nên không biên dịch được C#: phải biên dịch `Scripts/*.cs`
+với file game trên máy trước mỗi lần phát hành
+(`.\tools\Test-ScriptCompile.ps1 -RequireAssemblies`, cần .NET SDK).
+Bước thủ công bên dưới chỉ dùng khi publish tay.
 
 1. Lấy version mới nhất của mod `6372484` qua API mod.io. Tăng version, không
    upload lại version đã tồn tại.
