@@ -53,7 +53,8 @@ with current version` cho `VietnameseCoreKeeper`, không có dòng
 Xử lý theo thứ tự:
 
 1. Đổi tag `Game Version` của mod `6372484` trên mod.io sang phiên bản game mới
-   (hiện là `1.3.0`). Không có endpoint DELETE tag: dùng
+   (từ 25/12/2026 là `1.3.1`). Cách nhanh: chạy workflow phát hành với
+   `-f game_version=<x.y.z>`, hoặc `.\tools\Set-ModIoGameVersionTag.ps1`. Không có endpoint DELETE tag: dùng
    `POST /v1/games/5289/mods/6372484` với `multipart/form-data` và các trường
    `tags[]` lặp lại chứa **toàn bộ** tag mong muốn. Endpoint
    `/v1/games/5289/tags/{tag}/add` trả 404.

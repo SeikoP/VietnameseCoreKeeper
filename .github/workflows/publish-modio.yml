@@ -9,6 +9,10 @@ on:
         description: Changelog shown on mod.io
         required: false
         default: ''
+      game_version:
+        description: New mod.io "Game Version" tag, such as 1.3.1 (empty keeps the tag)
+        required: false
+        default: ''
 
 concurrency:
   group: modio-publish
@@ -59,6 +63,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Write-Output '::warning::C# scripts were not compiled here. Compile them locally before publishing.'
 
+      - name: Check the game version tag
+        if: inputs.game_version != ''
+        shell: pwsh
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+        run: .\tools\Set-ModIoGameVersionTag.ps1 -GameVersion $env:GAME_VERSION -CheckOnly
+
       - name: Resolve next version
         id: version
         shell: pwsh
@@ -75,3 +86,26 @@ jobs:
         env:
           CHANGELOG: ${{ inputs.changelog }}
         run: .\tools\Publish-ModIo.ps1 -Version ${{ steps.version.outputs.version }} -Changelog $env:CHANGELOG
+
+      - name: Set the game version tag
+        if: inputs.game_version != ''
+        shell: pwsh
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+        run: .\tools\Set-ModIoGameVersionTag.ps1 -GameVersion $env:GAME_VERSION
+
+      - name: Verify the live file
+        shell: pwsh
+        run: |
+          . .\tools\modio-common.ps1
+          $headers = @{ Authorization = "Bearer $(Get-ModIoToken)"; Accept = 'application/json' }
+          $uri = "$env:MODIO_API_PATH/games/$env:MODIO_GAME_ID/mods/$env:MODIO_MOD_ID"
+          # The virus scan runs after the upload, so give it a few minutes.
+          foreach ($try in 1..18) {
+            $mod = Invoke-RestMethod $uri -Headers $headers
+            $file = $mod.modfile
+            if ($file.version -eq '${{ steps.version.outputs.version }}' -and $file.virus_status -eq 1) { break }
+            Start-Sleep -Seconds 10
+          }
+          "live=$($file.version) id=$($file.id) size=$($file.filesize) md5=$($file.filehash.md5) virus=$($file.virus_status)/$($file.virus_positive) tags=$($mod.tags.name -join ', ')"
+          if ($file.version -ne '${{ steps.version.outputs.version }}' -or $file.virus_status -ne 1 -or $file.virus_positive -ne 0) { throw 'The live mod.io file is not the clean new version.' }
