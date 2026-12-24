@@ -1,0 +1,35 @@
+name: Update mod.io game version
+
+# Changes the "Game Version" tag and the version written on the mod.io page.
+# It uploads no file. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      game_version:
+        description: Game version, such as 1.3.1
+        required: true
+
+concurrency:
+  group: modio-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    environment: modio
+    env:
+      MODIO_API_PATH: https://u-40831167.modapi.io/v1
+      MODIO_GAME_ID: 5289
+      MODIO_MOD_ID: 6372484
+      MODIO_OAUTH_TOKEN: ${{ secrets.MODIO_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update the tag and the page text
+        shell: pwsh
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+        run: .\tools\Set-ModIoGameVersionTag.ps1 -GameVersion $env:GAME_VERSION

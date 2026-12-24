@@ -30,7 +30,7 @@ Dấu hiệu là toàn bộ chữ tiếng Việt hiện ô vuông và **không c
 `[VietnameseFontFix]` nào, vì script chưa từng được biên dịch.
 
 Mỗi lần game cập nhật, cần đổi tag `Game Version` của mod trên mod.io sang
-phiên bản mới (hiện là `1.3.0`). Ngoài ra xoá cache cũ tại
+phiên bản mới (hiện là `1.3.1`). Ngoài ra xoá cache cũ tại
 `C:\Users\Public\mod.io\5289\state.json` nếu tag trong game vẫn là bản cũ.
 
 Kiểm tra bằng `tests/Test-VietnameseFontRuntime.ps1`, test này bắt được cả
