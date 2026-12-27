@@ -66,6 +66,7 @@ namespace VietnameseCoreKeeper
                 Dictionary<string, string> english = BuildEnglishMap(sources);
 
                 int kept = 0, resolvedEnglish = 0, resolvedKey = 0, noVietnameseSlot = 0, oursSeen = 0;
+                List<string> untranslated = new List<string>();
 
                 for (int s = 0; s < sources.Count; s++)
                 {
@@ -101,6 +102,8 @@ namespace VietnameseCoreKeeper
                             continue;
                         }
 
+                        untranslated.Add(term);
+
                         I2.Loc.TermData data = source.GetTermData(term, false);
                         if (data == null || data.Languages == null) { continue; }
                         if (vietnamese >= data.Languages.Length) { continue; }
@@ -130,6 +133,8 @@ namespace VietnameseCoreKeeper
                               " kept=" + sKept + " english=" + sEnglish + " key=" + sKey);
                 }
 
+                LogUntranslated(untranslated);
+
                 if (oursSeen != ours.Count)
                 {
                     Debug.LogWarning("[VietnameseFallback] " + (ours.Count - oursSeen) +
@@ -144,6 +149,23 @@ namespace VietnameseCoreKeeper
             catch (Exception exception)
             {
                 Debug.LogError("[VietnameseFallback] failed: " + exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Names the keys that have no Vietnamese text. tools/Sync-Localization.ps1 and
+        /// tests/Test-LocalizationCoverage.ps1 read these lines to find new keys, because
+        /// the game's own file no longer lists them (see SavedLocalizationPatch).
+        /// </summary>
+        private static void LogUntranslated(List<string> keys)
+        {
+            // Unity cuts very long messages, so keep the lines short.
+            const int KeysPerLine = 50;
+            Debug.Log("[VietnameseFallback] untranslated count: " + keys.Count);
+            for (int i = 0; i < keys.Count; i += KeysPerLine)
+            {
+                List<string> part = keys.GetRange(i, Math.Min(KeysPerLine, keys.Count - i));
+                Debug.Log("[VietnameseFallback] untranslated keys: " + string.Join("\t", part));
             }
         }
 
@@ -214,6 +236,74 @@ namespace VietnameseCoreKeeper
                 if (i >= 0) { return i; }
             }
             return -1;
+        }
+    }
+
+    /// <summary>
+    /// Keeps Vietnamese out of the game's own localization/Localization.csv.
+    ///
+    /// At every start the game writes the texts of all loaded mods into that file. When this
+    /// mod was later missing or rejected, the game still offered Vietnamese from the file,
+    /// but without the font patch, so 'ạ', 'ế' and 'ơ' became '?'. Even the question whether
+    /// to load the mod anyway was unreadable. With the column left out, the game goes back
+    /// to the player's own language instead.
+    /// </summary>
+    [HarmonyPatch(typeof(PugMods.Localization), "CreateCsv")]
+    internal static class SavedLocalizationPatch
+    {
+        private const string VietnameseCode = "c0";
+
+        [HarmonyPrefix]
+        private static void Prefix(ref I2.Loc.LanguageSourceData languageSource)
+        {
+            if (HasOtherTexts(languageSource))
+                SetVietnameseEnabled(languageSource, false);
+            else
+                languageSource = NoTexts();
+        }
+
+        // Not a postfix: it must also run when writing the file fails.
+        [HarmonyFinalizer]
+        private static void Finalizer(I2.Loc.LanguageSourceData languageSource)
+        {
+            SetVietnameseEnabled(languageSource, true);
+        }
+
+        /// <summary>True when the player added translations of their own to the file.</summary>
+        private static bool HasOtherTexts(I2.Loc.LanguageSourceData source)
+        {
+            for (int language = 0; language < source.mLanguages.Count; language++)
+            {
+                if (source.mLanguages[language].Code == VietnameseCode)
+                    continue;
+                foreach (I2.Loc.TermData term in source.mTerms)
+                    if (language < term.Languages.Length && !string.IsNullOrEmpty(term.Languages[language]))
+                        return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// A file with only a header. The nameless language matters: with just 'Key', 'Type'
+        /// and 'Desc' the game takes 'Desc' for a language and gives it the code 'c0'.
+        /// </summary>
+        private static I2.Loc.LanguageSourceData NoTexts()
+        {
+            I2.Loc.LanguageSourceData source = new I2.Loc.LanguageSourceData();
+            source.mLanguages.Add(new I2.Loc.LanguageData
+            {
+                Name = string.Empty,
+                Code = I2.Loc.GoogleLanguages.GetLanguageCode(string.Empty)
+            });
+            return source;
+        }
+
+        private static void SetVietnameseEnabled(I2.Loc.LanguageSourceData source, bool enabled)
+        {
+            // The game leaves disabled languages out of the file.
+            foreach (I2.Loc.LanguageData language in source.mLanguages)
+                if (language.Code == VietnameseCode)
+                    language.SetEnabled(enabled);
         }
     }
 }

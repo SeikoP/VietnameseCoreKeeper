@@ -49,7 +49,9 @@ jobs:
 
       - name: Native glyph marks
         shell: pwsh
-        run: .\tests\Test-NativeGlyphMarks.ps1
+        run: |
+          .\tests\Test-NativeGlyphMarks.ps1
+          .\tests\Test-GlyphLineFit.ps1
 
       - name: C# compile gate (skipped without game assemblies)
         shell: pwsh

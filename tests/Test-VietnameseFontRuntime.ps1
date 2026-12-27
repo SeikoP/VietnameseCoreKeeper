@@ -34,8 +34,8 @@ if ($content -match 'failed to load mod VietnameseCoreKeeper') {
 Assert-Clean 'VietnameseCoreKeeper load error' 'failed to load mod VietnameseCoreKeeper[^\r\n]*'
 
 # 2. The script must actually compile.
-if ($content -notmatch '(?i)loaded mod[^\r\n]*Vietnamese') {
-    $problems.Add('No "loaded mod" line for VietnameseCoreKeeper; the mod was never loaded.')
+if ($content -notmatch '(?i)(loaded mod[^\r\n]*Vietnamese|Successfully compiled VietnameseCoreKeeper)') {
+    $problems.Add('No "Successfully compiled" line for VietnameseCoreKeeper; the mod was never loaded.')
 }
 Assert-Clean 'Script compile failure' '(?i)CompileFailed'
 

@@ -10,15 +10,14 @@ $ErrorActionPreference = 'Stop'
 # Deterministic localization sync.
 #
 # Source of truth for upstream Core Keeper keys is the clean game/template data
-# plus the official English, NOT the live game-generated Localization.csv. The live
-# file is a derived, self-modifying artifact: it accumulates every key any installed
-# mod has ever contributed, and keys injected by a mod persist after that mod is
-# removed. It is read here for reporting only.
+# plus the official English. New keys come from Player.log, where
+# Scripts/LocalizationFallback.cs names every key without Vietnamese at each start.
+# The game's own localization/Localization.csv is not used: this mod keeps it empty.
 #
 # Guarantees:
 #   existing translated key -> repository bytes reused verbatim, terminator included
-#   new key with English     -> emitted in game order with an empty Vietnamese cell
-#   removed key              -> reported, never silently deleted
+#   new key with English     -> added at the end with an empty Vietnamese cell
+#   removed key              -> not detected, never deleted
 #   line terminators         -> preserved exactly as they are today
 
 . (Join-Path $PSScriptRoot 'LocalizationTsv.ps1')
@@ -26,7 +25,6 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $repo = Join-Path $root 'Localization\Localization.csv'
 $allowPath = Join-Path $root 'Localization\Known-Untranslated.txt'
-$game = 'E:\SteamLibrary\steamapps\common\Core Keeper\localization\Localization.csv'
 
 $allow = Get-LocalizationAllowlist -Path $allowPath
 $english = @{}
@@ -41,13 +39,14 @@ $repoRecords = Read-LocalizationRecords -Path $repo
 $repoData = @{}
 foreach ($r in ($repoRecords | Select-Object -Skip 1)) { if (-not $repoData.ContainsKey($r.Key)) { $repoData[$r.Key] = $r } }
 
-if (-not (Test-Path -LiteralPath $game)) { throw "Game source not found: $game" }
-$gameRecords = Read-LocalizationRecords -Path $game
-$gameData = $gameRecords | Select-Object -Skip 1
+# The repository rows, then the keys the game logged as untranslated at its last start.
+$runtimeKeys = Get-RuntimeUntranslatedKeys
+if ($null -eq $runtimeKeys) { throw 'No key list in Player.log. Start the game once with this mod, then run the sync again.' }
+$gameData = @($repoRecords | Select-Object -Skip 1) + @($runtimeKeys | Sort-Object -Unique | ForEach-Object {
+    [pscustomobject]@{ Key = $_; Type = 'Text'; Desc = '' }
+})
 
 $newKeys = @($gameData | Where-Object { -not $repoData.ContainsKey($_.Key) -and -not $allow.ContainsKey($_.Key) })
-$gameKeys = [System.Collections.Generic.HashSet[string]]::new([string[]]@($gameData.Key))
-$removed = @($repoData.Keys | Where-Object { -not $allow.ContainsKey($_) -and -not $gameKeys.Contains($_) } | Sort-Object)
 $allowlistedPresent = @($gameData | Where-Object { $allow.ContainsKey($_.Key) -and -not $repoData.ContainsKey($_.Key) })
 
 $newWithEnglish = @($newKeys | Where-Object { $english.ContainsKey($_.Key) })
@@ -55,22 +54,16 @@ $newWithoutEnglish = @($newKeys | Where-Object { -not $english.ContainsKey($_.Ke
 
 Write-Output "SYNC REPORT"
 Write-Output "  repository rows              : $($repoData.Count)"
-Write-Output "  game source rows             : $($gameData.Count)"
+Write-Output "  rows with new keys           : $($gameData.Count)"
 Write-Output "  new keys needing translation : $($newKeys.Count)"
 Write-Output "     with official English     : $($newWithEnglish.Count)"
 Write-Output "     without English source     : $($newWithoutEnglish.Count)"
-Write-Output "  removed keys (reported only) : $($removed.Count)"
 Write-Output "  allowlisted keys in game file: $($allowlistedPresent.Count)"
 
 if ($newWithoutEnglish.Count -gt 0) {
     Write-Output "  --- new keys with no English source (do not invent text) ---"
     $newWithoutEnglish | Select-Object -First 20 | ForEach-Object { Write-Output "     $($_.Key)" }
     if ($newWithoutEnglish.Count -gt 20) { Write-Output "     ... $($newWithoutEnglish.Count - 20) more" }
-}
-if ($removed.Count -gt 0) {
-    Write-Output "  --- removed keys (kept in the repository) ---"
-    $removed | Select-Object -First 20 | ForEach-Object { Write-Output "     $_" }
-    if ($removed.Count -gt 20) { Write-Output "     ... $($removed.Count - 20) more" }
 }
 if ($newWithEnglish.Count -gt 0) {
     Write-Output "  --- new keys awaiting translation ---"
@@ -113,7 +106,7 @@ if ($newKeys.Count -eq 0) {
     return
 }
 
-# Emit in game order. Existing rows are re-used byte-for-byte, including their
+# Existing rows are re-used byte-for-byte, including their
 # original terminator, so only the inserted lines show up in the diff. Raw keeps a
 # trailing CR but not the LF the reader split on, so the LF is put back here.
 $crlf = @($repoData.Values | Where-Object { $_.Term -eq "`r`n" }).Count

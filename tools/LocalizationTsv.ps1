@@ -91,6 +91,22 @@ function Get-LocalizationAllowlist {
     return $allow
 }
 
+function Get-RuntimeUntranslatedKeys {
+    # Keys the running game knows but this mod does not translate, as logged by
+    # Scripts/LocalizationFallback.cs at the last game start. Returns $null when the
+    # log has no complete list, so "unknown" is never mistaken for "nothing new".
+    param([string]$Path = (Join-Path $env:USERPROFILE 'AppData\LocalLow\Pugstorm\Core Keeper\Player.log'))
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    $count = $null
+    $keys = [System.Collections.Generic.List[string]]::new()
+    foreach ($line in (Get-Content -LiteralPath $Path -Encoding UTF8)) {
+        if ($line -match '^\[VietnameseFallback\] untranslated count: (\d+)') { $count = [int]$Matches[1] }
+        elseif ($line -match '^\[VietnameseFallback\] untranslated keys: (.+)$') { $keys.AddRange([string[]]($Matches[1] -split "`t")) }
+    }
+    if ($null -eq $count -or $keys.Count -ne $count) { return $null }
+    return , $keys.ToArray()
+}
+
 function ConvertTo-CSharpStringLiteral {
     # Escapes a value so it can sit inside a C# "..." literal verbatim.
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Value)

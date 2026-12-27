@@ -21,7 +21,17 @@ namespace VietnameseFontFix
         private static readonly Dictionary<int, Dictionary<char, int>> AddedIndices =
             new Dictionary<int, Dictionary<char, int>>();
         private static readonly List<Texture2D> Atlases = new List<Texture2D>();
+        /// <summary>By font: the font, its line spacing in the game, and in Vietnamese.</summary>
+        private static readonly Dictionary<int, LineSpacing> Spacings =
+            new Dictionary<int, LineSpacing>();
         private static bool verifiedDotBelow;
+
+        private sealed class LineSpacing
+        {
+            internal PugFont Font;
+            internal int Game;
+            internal int Vietnamese;
+        }
 
         [HarmonyPostfix]
         private static void Postfix(TextManager __instance)
@@ -29,11 +39,19 @@ namespace VietnameseFontFix
             InstallForCurrentLanguage(__instance);
         }
 
-        /// <summary>Adds the glyphs when the game is in Vietnamese. Safe to call again.</summary>
+        /// <summary>Adds the glyphs and widens the lines when the game is in Vietnamese; gives
+        /// other languages the game's line spacing back. Safe to call again.</summary>
         internal static void InstallForCurrentLanguage(TextManager __instance)
         {
-            if (__instance == null || Manager.prefs == null || Manager.prefs.language != "c0")
+            if (__instance == null || Manager.prefs == null)
                 return;
+            if (!IsAddedLanguage(Manager.prefs.language))
+            {
+                foreach (LineSpacing spacing in Spacings.Values)
+                    if (spacing.Font != null)
+                        spacing.Font.lineSpacing = spacing.Game;
+                return;
+            }
 
             PugFont[] fonts =
             {
@@ -56,6 +74,9 @@ namespace VietnameseFontFix
                     Debug.LogError("[VietnameseFontFix] Install failed: " + exception.Message);
                 }
             }
+            foreach (LineSpacing spacing in Spacings.Values)
+                if (spacing.Font != null)
+                    spacing.Font.lineSpacing = spacing.Vietnamese;
             if (added == 0)
                 return;
 
@@ -63,6 +84,14 @@ namespace VietnameseFontFix
                 " native-matched Vietnamese glyphs into Core Keeper PugFonts.");
             if (verifiedDotBelow)
                 Debug.Log("[VietnameseFontFix] Verified native-matched glyph ị with a visible dot below.");
+        }
+
+        /// <summary>True for 'c0', 'c1' and so on, the codes the game gives to languages that came
+        /// from files. Not only 'c0': where a language has no text for a term the game shows
+        /// another added language's, so Vietnamese also appears under the other codes.</summary>
+        internal static bool IsAddedLanguage(string code)
+        {
+            return code != null && code.Length > 1 && code[0] == 'c' && code[1] >= '0' && code[1] <= '9';
         }
 
         internal static int AddGlyphs(PugFont font)
@@ -167,6 +196,12 @@ namespace VietnameseFontFix
             foreach (KeyValuePair<char, int> pair in indices)
                 font.codePoints[pair.Key] = pair.Value;
             AddedIndices[fontId] = indices;
+            Spacings[fontId] = new LineSpacing
+            {
+                Font = font,
+                Game = font.lineSpacing,
+                Vietnamese = Math.Max(font.lineSpacing, marks.LineHeight - font.charDims.y)
+            };
             Atlases.Add(atlas);
             return added;
         }
@@ -492,6 +527,9 @@ namespace VietnameseFontFix
             internal int Gap;
             internal Color32 Ink;
             internal int VerticalReach;
+            /// <summary>Rows a line needs to keep an empty row between 'ấ' or 'ẫ' and a 'g' above.
+            /// Zero for a font without clean marks of its own (Chinese, Korean).</summary>
+            internal int LineHeight;
             private readonly Dictionary<char, Mark> marks = new Dictionary<char, Mark>();
 
             internal Mark Get(char mark)
@@ -531,6 +569,12 @@ namespace VietnameseFontFix
                 foreach (Mark mark in result.marks.Values)
                     tallest = Math.Max(tallest, mark.Height);
                 result.VerticalReach = 2 * (tallest + result.Gap) + unit;
+
+                Mark small = Crop(font, 'a', pixels, textureWidth, 0);
+                int structuralHeight = result.marks['\u0302'].Height;
+                if (small != null && structuralHeight <= 3 * unit)
+                    result.LineHeight = small.Height + 2 * result.Gap + structuralHeight +
+                        tallest + Descent(font, pixels, textureWidth) + 1;
                 return result;
             }
 
@@ -610,6 +654,20 @@ namespace VietnameseFontFix
                             accented.Height - letter.Height - mark.Height));
                 }
                 return unit;
+            }
+
+            /// <summary>Rows of 'g' below the bottom of 'a'.</summary>
+            private static int Descent(PugFont font, Color32[] pixels, int textureWidth)
+            {
+                Sprite letter = SpriteOf(font, 'a');
+                Sprite tail = SpriteOf(font, 'g');
+                if (letter == null || tail == null)
+                    return 0;
+                int letterBottom = FindInkBounds(pixels, textureWidth, (int)letter.rect.x,
+                    (int)letter.rect.y, (int)letter.rect.width, (int)letter.rect.height)[1];
+                int tailBottom = FindInkBounds(pixels, textureWidth, (int)tail.rect.x,
+                    (int)tail.rect.y, (int)tail.rect.width, (int)tail.rect.height)[1];
+                return Math.Max(0, letterBottom - tailBottom);
             }
 
             private static string[] Rows(int width, int height)

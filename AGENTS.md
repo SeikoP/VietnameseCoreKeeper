@@ -10,10 +10,11 @@ là `ModManifest.json`, `Localization/Localization.csv` và
 
 Luôn đọc theo thứ tự này trước khi sửa localization:
 
-1. File localization game sau khi reload Core Keeper:
-   `E:\SteamLibrary\steamapps\common\Core Keeper\localization\Localization.csv`
-   Đây là nguồn chuẩn để phát hiện key của game và các mod đã load. Chỉ đọc,
-   không sửa file này.
+1. Danh sách key chưa có tiếng Việt trong `Player.log` sau khi reload Core
+   Keeper (dòng `[VietnameseFallback] untranslated keys:`). Đây là nguồn chuẩn để
+   phát hiện key mới của game và các mod đã load. Không dùng
+   `<game>\localization\Localization.csv`: từ 1.0.7 mod cố ý giữ file này
+   trống, nếu không chữ Việt còn lại trong đó sẽ mất dấu khi mod không được nạp.
 2. File đích trong repo: `Localization/Localization.csv`.
 3. File localization của bản mod đã cài từ mod.io:
    `C:\Users\Public\mod.io\5289\mods\<mod_id>_<file_id>\Localization\Localization.csv`.
@@ -32,9 +33,10 @@ không rõ.
 
 1. Kiểm tra `git status` và giữ nguyên thay đổi không thuộc task.
 2. Reload game để mod mới được nạp. Xác nhận `Player.log` có các dòng
-   `loaded mod`, `Loading localization` và `Loading extra localization`.
-3. Đọc hai file game và repo bằng TSV, dùng cột `Key` làm khóa so sánh.
-4. Liệt kê các key có trong file game nhưng chưa có trong repo.
+   `Successfully compiled VietnameseCoreKeeper`, `Loading localization` và `Loading extra localization`.
+3. Chạy `.\tests\Test-LocalizationCoverage.ps1` để so danh sách trong
+   `Player.log` với repo.
+4. `.\tools\Sync-Localization.ps1 -Write` thêm các key mới vào cuối file.
 5. Với mỗi key mới, dịch cột `Tiếng Việt [c0]`; giữ nguyên `Key`, `Type`,
    `Desc`, tab, thứ tự và placeholder như `{0}`, `{1}`.
 6. Kiểm tra không còn ô tiếng Việt trống, key trùng hoặc placeholder bị mất.
@@ -76,13 +78,13 @@ Chạy từ PowerShell tại thư mục repo:
 & powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-ProjectSources.ps1
 & powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-ProjectConfig.ps1
 & powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-NativeGlyphMarks.ps1
+& powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-GlyphLineFit.ps1
 git diff --check
 ```
 
 Ngoài test có sẵn, phải kiểm tra bằng `Import-Csv -Delimiter ([char]9)`:
 
-- số dòng repo khớp số dòng nguồn game sau reload;
-- không có key chỉ xuất hiện ở nguồn game;
+- `Test-LocalizationCoverage.ps1` báo 0 key trong game chưa có ở repo;
 - `blank_vn = 0`;
 - `duplicate_keys = 0`.
 
