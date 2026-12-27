@@ -17,6 +17,14 @@ $form = foreach ($name in $files.Keys) { '-F'; "$name=<$($files[$name])" }
 $json = & curl.exe @headers @form $uri
 if ($LASTEXITCODE -ne 0) { throw "mod.io page update failed (curl exit $LASTEXITCODE): $json" }
 
+# The page picture (16:9, at least 512x288) is uploaded as its own request when modio/logo.png exists.
+$logoPath = Join-Path $dir 'logo.png'
+$logoUploaded = Test-Path -LiteralPath $logoPath
+if ($logoUploaded) {
+    $null = & curl.exe @headers -F "logo=@$logoPath;type=image/png" $uri
+    if ($LASTEXITCODE -ne 0) { throw "mod.io logo upload failed (curl exit $LASTEXITCODE)." }
+}
+
 $json = & curl.exe @headers $uri
 if ($LASTEXITCODE -ne 0) { throw "mod.io page query failed (curl exit $LASTEXITCODE)." }
 $page = $json | ConvertFrom-Json
@@ -26,4 +34,8 @@ foreach ($name in $files.Keys) {
     Write-Output $page.$name
     # mod.io may tidy the HTML, so compare the visible text.
     if ((Get-PlainText $page.$name) -cne (Get-PlainText ([IO.File]::ReadAllText($files[$name])))) { throw "The mod.io $name differs from the repo text." }
+}
+if ($logoUploaded) {
+    Write-Output "logo now: $($page.logo.filename)"
+    if (-not $page.logo.filename -or $page.logo.filename -notlike 'logo*') { throw "The mod.io logo is not the uploaded picture: $($page.logo.filename)" }
 }

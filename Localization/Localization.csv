@@ -3025,7 +3025,7 @@ ItemBrowser-Filters/Rarity_Uncommon	Text	 [new]	Không phổ biến
 ItemBrowser-Filters/Rarity_UncommonDesc	Text	 [new]	{0} có độ hiếm: không phổ biến
 ItemBrowser-Filters/Source	Text	 [new]	Nguồn
 ItemBrowser-Filters/Source_FromMod	Text	 [new]	Từ {0}
-ItemBrowser-Filters/Source_FromModDesc	Text	 [new]	{0} được thêm bởi mod {0}
+ItemBrowser-Filters/Source_FromModDesc	Text	 [new]	{0} được thêm bởi mod {1}
 ItemBrowser-Filters/Source_FromMods	Text	 [new]	Từ các mod
 ItemBrowser-Filters/Source_FromModsDesc	Text	 [new]	{0} được thêm bởi bất kỳ mod nào
 ItemBrowser-Filters/Source_FromUnknownMod	Text	 [new]	Từ các mod không xác định
@@ -9092,3 +9092,29 @@ whenEaten	Text	 	Khi ăn:
 woodCutting	Text	Shown as title in the crafting UI of the buzz saw building	Đốn gỗ
 yes	Text	 	Có
 youAreInGuestMode	Text	 	Bạn đang ở chế độ khách
+ItemBrowser-ButtonHints/NextLevel	Text	 [new]	Cấp tiếp theo
+ItemBrowser-ButtonHints/PreviousLevel	Text	 [new]	Cấp trước
+ItemBrowser-CategoryFilters/CreativeCategory	Text	 [new]	Danh mục sáng tạo
+ItemBrowser-CategoryFilters/Effect	Text	 [new]	Hiệu ứng
+ItemBrowser-CategoryFilters/Mod	Text	 [new]	Mod
+ItemBrowser-CategoryFilters/None	Text	 [new]	Không có
+ItemBrowser-Filters/PlacementSize	Text	 [new]	Kích thước đặt
+ItemBrowser-Filters/PlacementSize_PlacementSize	Text	 [new]	{0}
+ItemBrowser-Filters/PlacementSize_PlacementSizeDesc	Text	 [new]	{0} có kích thước đặt {1}
+ItemBrowser-Filters/PlacementSize_PlacementSize_Large	Text	 [new]	Kích thước lớn
+ItemBrowser-Filters/PlacementSize_PlacementSize_LargeDesc	Text	 [new]	{0} có kích thước đặt lớn hơn {1}
+ItemBrowser-Filters/Utility_Favorited	Text	 [new]	Yêu thích
+ItemBrowser-Filters/Utility_FavoritedDesc	Text	 [new]	{0} đã được đánh dấu yêu thích
+ItemBrowser-General/ActiveCategoryFilter	Text	 [new]	Bộ lọc danh mục đang dùng:
+ItemBrowser-General/CategoryFilter	Text	 [new]	Bộ lọc danh mục
+ItemBrowser-General/PreviewingLevel	Text	 [new]	Đang xem trước cấp {0}
+ItemBrowser-General/VariationWithIndex	Text	 [new]	Biến thể {0}
+ItemBrowser-General/VariationWithIndexAndName	Text	 [new]	Biến thể {0}: {1}
+ItemBrowser-ObjectEntryDescriptions/Fishing_2	Text	 [new]	Yêu cầu sức câu tối thiểu {0}
+ItemBrowser-ObjectEntryNames/CattleColors	Text	 [new]	Màu gia súc
+ItemBrowser-ObjectEntryNames/PetColors	Text	 [new]	Màu thú cưng
+ItemBrowser-TechnicalInfo/AuthoringPrefab	Text	 [new]	Prefab authoring:
+ItemBrowser-TechnicalInfo/GraphicalPrefab	Text	 [new]	Prefab đồ họa:
+ItemBrowser-TechnicalInfo/InternalName	Text	 [new]	Tên nội bộ:
+ItemBrowser-TechnicalInfo/ObjectIdAndVariation	Text	 [new]	ID đối tượng và biến thể:
+ItemBrowser-TechnicalInfo/TilesetAndTileType	Text	 [new]	Bộ ô nền và loại ô:
